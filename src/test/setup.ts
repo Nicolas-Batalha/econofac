@@ -4,8 +4,8 @@ import { cleanup } from '@testing-library/react'
 
 afterEach(() => cleanup())
 
-// jsdom lacks matchMedia; default tests to reduced motion so GSAP finishes instantly.
-if (!window.matchMedia) {
+// Tests run with reduced motion so GSAP effects resolve instantly.
+{
   window.matchMedia = (query: string) =>
     ({
       matches: query.includes('reduce'),
