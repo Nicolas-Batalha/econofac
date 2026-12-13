@@ -10,7 +10,9 @@ export function formatBRL(cents: Cents): string {
 
 /** Parses Brazilian money text ("R$ 1.234,56", "10,5", "10") into cents; null when invalid or negative. */
 export function parseBRL(input: string): Cents | null {
-  const clean = input.replace(/R\$/i, '').trim()
+  let clean = input.replace(/R\$/i, '').trim()
+  // Phone keypads often only offer ".": "12.50" means 12,50, while "1.234" stays a thousands separator.
+  if (/^\d+\.\d{1,2}$/.test(clean)) clean = clean.replace('.', ',')
   const m = AMOUNT.exec(clean)
   if (!m) return null
   const reais = Number(m[1].replace(/\./g, ''))
