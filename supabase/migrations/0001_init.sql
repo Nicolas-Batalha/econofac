@@ -122,7 +122,7 @@ create policy transactions_all on public.transactions for all
 
 -- ───────────── RPCs ─────────────
 create or replace function public.new_invite_code()
-returns text language plpgsql as $$
+returns text language plpgsql set search_path = public as $$
 declare
   alphabet constant text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   code text;
