@@ -80,7 +80,7 @@ export function HomePage() {
               </span>
               <ProgressBar ratio={plan.spendingLimit ? summary.spent / plan.spendingLimit : 0} color="var(--c-peach)" label="Gasto do limite" />
               <span className={s.tileOf}>
-                {formatBRL(summary.spent)} de {formatBRL(plan.spendingLimit)} gastos
+                {formatBRL(summary.spent)} gastos
               </span>
             </Link>
             <Link to="/mes" className={s.tile}>

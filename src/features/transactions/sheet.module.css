@@ -1,0 +1,30 @@
+.form {
+  display: grid;
+  gap: var(--s-5);
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3);
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-size: var(--t-14);
+  color: var(--c-text-soft);
+}
+.toggle input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--c-lime);
+}
+.actions {
+  display: grid;
+  gap: var(--s-2);
+}
+.available {
+  font-size: var(--t-14);
+  color: var(--c-text-soft);
+  margin-top: calc(-1 * var(--s-3));
+}

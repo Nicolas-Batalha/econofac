@@ -1,0 +1,35 @@
+.filters {
+  display: grid;
+  gap: var(--s-3);
+  margin-bottom: var(--s-5);
+}
+.monthNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.monthNav button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  display: grid;
+  place-items: center;
+}
+.monthNav button:disabled {
+  opacity: 0.35;
+}
+.monthName {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: var(--t-20);
+  text-transform: capitalize;
+}
+.day {
+  margin-top: var(--s-5);
+  font-size: var(--t-14);
+  color: var(--c-text-soft);
+  display: flex;
+  justify-content: space-between;
+}

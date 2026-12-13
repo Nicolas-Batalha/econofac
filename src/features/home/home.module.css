@@ -115,6 +115,7 @@
   gap: var(--s-3);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--s-5);
   margin: 0 calc(-1 * var(--s-5));
   padding: 0 var(--s-5) var(--s-2);
   scrollbar-width: none;
