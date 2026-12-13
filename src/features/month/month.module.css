@@ -1,0 +1,123 @@
+.block {
+  margin-top: var(--s-6);
+}
+.block > h2 {
+  font-size: var(--t-20);
+  margin-bottom: var(--s-4);
+}
+.headRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--s-4);
+}
+.headRow h2 {
+  font-size: var(--t-20);
+}
+.link {
+  border: 0;
+  background: none;
+  color: var(--c-lime);
+  font-weight: 600;
+  font-size: var(--t-14);
+  padding: var(--s-2) 0;
+}
+.card {
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  display: grid;
+  gap: var(--s-4);
+}
+.empty {
+  composes: card;
+  justify-items: start;
+}
+.empty p {
+  color: var(--c-text-soft);
+}
+.line {
+  display: grid;
+  gap: var(--s-2);
+}
+.lineTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  font-size: var(--t-14);
+}
+.lineTop b {
+  font-family: var(--f-display);
+}
+.soft {
+  color: var(--c-text-soft);
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 600;
+}
+.donutWrap {
+  display: grid;
+  place-items: center;
+  position: relative;
+  margin: var(--s-2) 0;
+}
+.donutCenter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.donutCenter b {
+  font-family: var(--f-display);
+  font-size: var(--t-20);
+}
+.donutCenter span {
+  font-size: var(--t-12);
+  color: var(--c-text-soft);
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 99px;
+  flex: none;
+}
+.income {
+  display: flex;
+  justify-content: space-between;
+  color: var(--c-text-soft);
+  font-size: var(--t-14);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+}
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-line);
+}
+.group > h3 {
+  font-size: var(--t-16);
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-4);
+}
+.note {
+  font-size: var(--t-14);
+  color: var(--c-text-soft);
+}
+.warn {
+  font-size: var(--t-14);
+  color: var(--c-peach);
+}
