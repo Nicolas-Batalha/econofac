@@ -34,6 +34,8 @@ export interface Repository {
   signIn(email: string, password: string): Promise<void>
   /** needsConfirmation: account created but the e-mail link must be clicked before signing in. */
   signUp(email: string, password: string): Promise<{ needsConfirmation: boolean }>
+  /** Leaves the page for Google's consent screen; the session arrives when the browser returns. */
+  signInWithGoogle(): Promise<void>
   signOut(): Promise<void>
 
   getMe(): Promise<Member | null>

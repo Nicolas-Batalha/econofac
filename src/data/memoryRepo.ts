@@ -73,6 +73,15 @@ export class MemoryRepo implements Repository {
     this.setSession(id)
     return { needsConfirmation: false }
   }
+  async signInWithGoogle() {
+    const email = 'google@econofac.app'
+    let u = this.s.users.find((x) => x.email === email)
+    if (!u) {
+      u = { id: uid('u'), email, password: '' }
+      this.s.users.push(u)
+    }
+    this.setSession(u.id)
+  }
   async signOut() {
     this.setSession(null)
   }

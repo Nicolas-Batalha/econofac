@@ -37,3 +37,25 @@
   color: var(--c-text-soft);
   font-size: var(--t-14);
 }
+.google {
+  background: var(--c-text);
+  color: #1f1f1f;
+}
+.error {
+  font-size: var(--t-14);
+  color: var(--c-danger);
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  color: var(--c-text-soft);
+  font-size: var(--t-14);
+}
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--c-line);
+}

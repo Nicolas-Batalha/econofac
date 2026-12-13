@@ -66,6 +66,13 @@ export class SupabaseRepo implements Repository {
     authFail(error)
     return { needsConfirmation: !data.session }
   }
+  async signInWithGoogle() {
+    const { error } = await this.db.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.origin },
+    })
+    authFail(error)
+  }
   async signOut() {
     this.meCache = null
     await this.db.auth.signOut()
