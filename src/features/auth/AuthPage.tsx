@@ -46,7 +46,7 @@ export function AuthPage() {
     <div className={s.page}>
       <div className={s.brand}>
         <img src="/icon.svg" width={36} height={36} alt="" />
-        Econofac
+        Juntinhos
       </div>
       <div>
         <h1 className={s.hero}>O dinheiro de vocês dois, rumo aos mesmos sonhos.</h1>

@@ -10,9 +10,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'Econofac',
-        short_name: 'Econofac',
-        description: 'Nosso dinheiro, nossas metas.',
+        name: 'Juntinhos',
+        short_name: 'Juntinhos',
+        description: 'O dinheiro do casal, rumo aos mesmos sonhos.',
         lang: 'pt-BR',
         theme_color: '#0E100D',
         background_color: '#0E100D',

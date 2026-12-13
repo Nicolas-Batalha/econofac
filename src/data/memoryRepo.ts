@@ -74,7 +74,7 @@ export class MemoryRepo implements Repository {
     return { needsConfirmation: false }
   }
   async signInWithGoogle() {
-    const email = 'google@econofac.app'
+    const email = 'google@juntinhos.app'
     let u = this.s.users.find((x) => x.email === email)
     if (!u) {
       u = { id: uid('u'), email, password: '' }
@@ -245,7 +245,7 @@ function demoState(): State {
   const today = todayISO()
   const month = monthKey(today)
   const coupleId = 'c_demo'
-  s.users.push({ id: 'm_eu', email: 'demo@econofac.app', password: 'demo123' })
+  s.users.push({ id: 'm_eu', email: 'demo@juntinhos.app', password: 'demo123' })
   s.session = 'm_eu'
   s.couples.push({ id: coupleId, name: 'Nós dois', inviteCode: 'DEMO42' })
   s.members.push(

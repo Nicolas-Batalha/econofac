@@ -1,6 +1,6 @@
-# Econofac
+# Juntinhos
 
-App para um casal guardar dinheiro junto: um saldo conjunto, dividido em metas (casa, carro, habilitação, móveis, casamento), lançamentos do dia a dia e planejamento mensal a partir da renda de cada um. Funciona no navegador do celular e pode ser instalado na tela inicial (PWA).
+App para um casal guardar dinheiro juntinho: um saldo conjunto, dividido em metas (casa, carro, habilitação, móveis, casamento), lançamentos do dia a dia e planejamento mensal a partir da renda de cada um. Funciona no navegador do celular e pode ser instalado na tela inicial (PWA).
 
 ## Rodar
 
