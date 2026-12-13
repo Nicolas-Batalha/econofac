@@ -32,7 +32,8 @@ export interface Repository {
   getSessionUserId(): Promise<string | null>
   onAuthChange(cb: (userId: string | null) => void): () => void
   signIn(email: string, password: string): Promise<void>
-  signUp(email: string, password: string): Promise<void>
+  /** needsConfirmation: account created but the e-mail link must be clicked before signing in. */
+  signUp(email: string, password: string): Promise<{ needsConfirmation: boolean }>
   signOut(): Promise<void>
 
   getMe(): Promise<Member | null>

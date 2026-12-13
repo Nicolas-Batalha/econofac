@@ -58,8 +58,9 @@ export class SupabaseRepo implements Repository {
     authFail(error)
   }
   async signUp(email: string, password: string) {
-    const { error } = await this.db.auth.signUp({ email: email.trim(), password })
+    const { data, error } = await this.db.auth.signUp({ email: email.trim(), password })
     authFail(error)
+    return { needsConfirmation: !data.session }
   }
   async signOut() {
     this.meCache = null

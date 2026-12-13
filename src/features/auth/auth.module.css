@@ -1,0 +1,39 @@
+.page {
+  max-width: var(--col-max);
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: calc(env(safe-area-inset-top) + var(--s-7)) var(--s-5) var(--s-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: var(--t-20);
+}
+.hero {
+  font-size: var(--t-44);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+.lead {
+  color: var(--c-text-soft);
+  margin-top: var(--s-3);
+  max-width: 32ch;
+}
+.form {
+  display: grid;
+  gap: var(--s-4);
+}
+.note {
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: var(--c-text-soft);
+  font-size: var(--t-14);
+}

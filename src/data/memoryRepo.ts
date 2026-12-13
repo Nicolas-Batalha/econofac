@@ -71,6 +71,7 @@ export class MemoryRepo implements Repository {
     const id = uid('u')
     this.s.users.push({ id, email: e, password })
     this.setSession(id)
+    return { needsConfirmation: false }
   }
   async signOut() {
     this.setSession(null)
