@@ -37,7 +37,7 @@ Referência visual: template Figma "FinTrack" (tema escuro, destaque verde-limã
 ### Dinheiro do casal e metas
 - **Saldo do casal** = depósitos − gastos (todas as movimentações do casal).
 - **Metas**: nome, emoji, valor alvo, prazo opcional. Cada meta tem um saldo próprio, alimentado por "guardar na meta" (separação do saldo do casal, não sai dinheiro) e reduzido por "tirar da meta".
-- **Saldo livre** = saldo do casal − soma dos saldos das metas.
+- **Saldo livre** = saldo do casal − soma dos saldos das metas. Gastos saem do saldo livre; se ele ficar negativo, o app avisa (não bloqueia) e sugere tirar de uma meta (decisão minha).
 - Cartão de meta mostra: anel de progresso, guardado, falta, e (com prazo) "guarde R$ N/mês para chegar lá" = falta ÷ meses restantes.
 - Metas iniciais sugeridas: Casa 🏠, Carro 🚗, Habilitação 🪪, Móveis 🛋️, Casamento 💍 (editáveis).
 - **Casamento** tem uma lista de itens (nome, preço estimado, comprado sim/não); mostra total previsto vs. comprado.
