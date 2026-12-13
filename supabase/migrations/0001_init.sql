@@ -1,4 +1,4 @@
--- Econofac: schema, row level security and RPCs.
+-- Juntinhos: schema, row level security and RPCs.
 -- Money columns are bigint cents.
 
 create extension if not exists pgcrypto;

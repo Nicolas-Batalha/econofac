@@ -1,4 +1,4 @@
-# Econofac Implementation Plan
+# Juntinhos Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -8,7 +8,7 @@
 
 **Tech Stack:** Vite 6, React 19, TypeScript strict, react-router 7, @tanstack/react-query 5, @supabase/supabase-js 2, GSAP 3 (@gsap/react), vite-plugin-pwa, Vitest + Testing Library, @fontsource (fontes self-hosted), SVG próprio para ícones e gráficos (sem biblioteca de gráficos).
 
-**Spec:** docs/superpowers/specs/2026-12-13-econofac-design.md
+**Spec:** docs/superpowers/specs/2026-12-13-juntinhos-design.md
 
 ## Global Constraints
 - Dinheiro sempre em centavos inteiros (`Cents = number`); formatação pt-BR "R$ 1.234,56".
@@ -33,7 +33,7 @@
 **Files:** `package.json`, `vite.config.ts`, `tsconfig*.json`, `index.html`, `src/main.tsx`, `src/app/App.tsx`, `src/styles/tokens.css`, `src/styles/global.css`, `src/test/setup.ts`, `.env.example`, `.gitignore`, `README.md`
 - [ ] Criar app Vite React-TS; instalar deps do Tech Stack; Vitest com jsdom e `src/test/setup.ts` (jest-dom).
 - [ ] Tokens CSS (cores, tipografia, espaçamento, raios) conforme o plano visual (seção "Visual" abaixo); fontes via @fontsource.
-- [ ] PWA: manifest pt-BR (nome "Econofac", tema escuro), ícone SVG.
+- [ ] PWA: manifest pt-BR (nome "Juntinhos", tema escuro), ícone SVG.
 - [ ] Teste smoke `src/app/App.test.tsx`: renderiza sem erro. `npm test` e `npm run build` passam.
 - [ ] Commit.
 

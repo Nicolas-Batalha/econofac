@@ -1,4 +1,4 @@
-# Econofac — Design
+# Juntinhos — Design
 
 ## Intenção
 App para um casal (o usuário e a namorada) organizar o dinheiro em conjunto e juntar para os sonhos: casa, carro, habilitação, móveis e casamento. Funciona como uma **conta conjunta**: um saldo do casal, dividido em metas, que os dois veem em tempo real no próprio celular. Uso diário (lançar gastos/depósitos) e planejamento mensal (quanto cada um ganhou, quanto vai para o casal, quanto guardar, quanto pode gastar).
