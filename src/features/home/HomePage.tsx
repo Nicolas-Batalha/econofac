@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { monthKey, monthLabel, todayISO } from '../../domain/dates'
+import { capitalize, monthKey, monthLabel, todayISO } from '../../domain/dates'
 import { goalProgress } from '../../domain/goals'
 import { formatBRL } from '../../domain/money'
 import { monthSummary } from '../../domain/plan'
@@ -64,8 +64,8 @@ export function HomePage() {
 
       <section className={s.section} aria-labelledby="mes">
         <div className={s.sectionHead}>
-          <h2 id="mes" style={{ textTransform: 'capitalize' }}>
-            {monthLabel(month)}
+          <h2 id="mes">
+            {capitalize(monthLabel(month))}
           </h2>
           <Link to="/mes" className={s.more}>
             Ver mês

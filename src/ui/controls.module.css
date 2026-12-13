@@ -79,15 +79,34 @@
 
 .money {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--s-2);
-  border-bottom: 1.5px solid var(--c-line);
-  padding-bottom: var(--s-2);
+  min-height: 52px;
+  padding: 0 var(--s-4);
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: var(--c-bg);
 }
 .money:focus-within {
   border-color: var(--c-lime);
 }
+/* The big variant is the hero of the transaction sheet: bare text on an underline. */
+.moneyBig {
+  align-items: baseline;
+  min-height: 0;
+  padding: 0 0 var(--s-2);
+  border-width: 0 0 1.5px;
+  border-radius: 0;
+  background: transparent;
+}
 .moneyBig .currency {
+  font-size: var(--t-28);
+}
+.moneyBig .moneyInput {
+  font-size: var(--t-44);
+  font-weight: 700;
+}
+.currency {
   font-size: var(--t-28);
 }
 .moneyBig .moneyInput {
@@ -95,7 +114,7 @@
 }
 .currency {
   font-family: var(--f-display);
-  font-size: var(--t-20);
+  font-size: var(--t-16);
   color: var(--c-text-soft);
 }
 .moneyInput {
@@ -105,8 +124,8 @@
   border: 0;
   background: transparent;
   font-family: var(--f-display);
-  font-size: var(--t-28);
-  font-weight: 700;
+  font-size: var(--t-16);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   padding: 0;
 }

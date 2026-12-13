@@ -25,6 +25,9 @@ export function todayISO(now: Date = new Date()): string {
 
 const monthNames = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
 
+/** "dezembro" -> "Dezembro" */
+export const capitalize = (t: string): string => t.charAt(0).toUpperCase() + t.slice(1)
+
 /** "2026-12" -> "dezembro" (with year when asked: "dezembro de 2026") */
 export function monthLabel(month: string, withYear = false): string {
   const [y, m] = month.split('-').map(Number)

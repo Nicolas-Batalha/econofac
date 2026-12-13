@@ -24,7 +24,6 @@
   font-family: var(--f-display);
   font-weight: 700;
   font-size: var(--t-20);
-  text-transform: capitalize;
 }
 .day {
   margin-top: var(--s-5);

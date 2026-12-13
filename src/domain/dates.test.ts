@@ -9,3 +9,8 @@ test('addMonths wraps years', () => {
   expect(addMonths('2026-12', 1)).toBe('2027-01')
   expect(addMonths('2027-01', -1)).toBe('2026-12')
 })
+
+test('capitalize', async () => {
+  const { capitalize, monthLabel } = await import('./dates')
+  expect(capitalize(monthLabel('2026-12', true))).toBe('Dezembro de 2026')
+})
