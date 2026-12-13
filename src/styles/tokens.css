@@ -1,0 +1,38 @@
+:root {
+  --c-bg: #0e100d;
+  --c-surface: #181b16;
+  --c-surface-2: #22261f;
+  --c-line: #2c3128;
+  --c-text: #f2f4ec;
+  --c-text-soft: #9aa391;
+  --c-lime: #c6f432;
+  --c-lime-ink: #1a2104;
+  --c-peach: #ffb38a;
+  --c-danger: #ff6b5e;
+
+  --f-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --f-body: 'Figtree Variable', system-ui, sans-serif;
+
+  --t-12: 0.75rem;
+  --t-14: 0.875rem;
+  --t-16: 1rem;
+  --t-20: 1.25rem;
+  --t-28: 1.75rem;
+  --t-44: 2.75rem;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  --r-sm: 10px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-pill: 999px;
+
+  --nav-h: 76px;
+  --col-max: 480px;
+}
