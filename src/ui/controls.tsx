@@ -4,7 +4,7 @@ import { useId, useRef, useState, type ButtonHTMLAttributes, type InputHTMLAttri
 import { centsToInput, parseBRL } from '../domain/money'
 import type { Cents } from '../domain/types'
 import { Icon, type IconName } from './Icon'
-import { ease, reducedMotion } from './motion'
+import { clampRatio, ease, reducedMotion } from './motion'
 import s from './controls.module.css'
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger'
@@ -159,7 +159,7 @@ export function ChipGroup<T extends string>({
 
 export function ProgressBar({ ratio, color = 'var(--c-lime)', label }: { ratio: number; color?: string; label?: string }) {
   const fill = useRef<HTMLDivElement>(null)
-  const v = Math.min(1, Math.max(0, Number.isFinite(ratio) ? ratio : 0))
+  const v = clampRatio(ratio)
   useGSAP(
     () => {
       if (!fill.current) return

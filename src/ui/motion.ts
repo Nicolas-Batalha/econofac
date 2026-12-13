@@ -14,3 +14,6 @@ export function pulse(el: Element | null) {
   if (!el || reducedMotion()) return
   gsap.fromTo(el, { scale: 0.96 }, { scale: 1, duration: 0.5, ease: 'elastic.out(1, 0.5)' })
 }
+
+/** Finite ratio clamped to 0..1 (NaN → 0). */
+export const clampRatio = (r: number): number => (Number.isFinite(r) ? Math.min(1, Math.max(0, r)) : 0)

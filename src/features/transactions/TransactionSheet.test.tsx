@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, test } from 'vitest'
 import { App } from '../../app/App'
 import { MemoryRepo } from '../../data/memoryRepo'
-import { validateTx } from './TransactionSheet'
+import { validateTx } from './validate'
 
 describe('validateTx', () => {
   const ok = { type: 'expense' as const, amount: 100, goalId: null, categoryId: 'k' }

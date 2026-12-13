@@ -5,12 +5,7 @@ import { useDeleteWeddingItem, useSaveWeddingItem, useWeddingItems } from '../..
 import { Button, Field, MoneyInput, ProgressBar } from '../../ui/controls'
 import { Icon } from '../../ui/Icon'
 import s from './goals.module.css'
-
-export function weddingTotals(items: { price: Cents; bought: boolean }[]) {
-  const planned = items.reduce((t, i) => t + i.price, 0)
-  const bought = items.filter((i) => i.bought).reduce((t, i) => t + i.price, 0)
-  return { planned, bought }
-}
+import { weddingTotals } from './goalText'
 
 export function WeddingList() {
   const items = useWeddingItems().data ?? []

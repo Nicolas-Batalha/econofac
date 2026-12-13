@@ -7,6 +7,7 @@ import { useBalances, useCategories, useDeleteTransaction, useGoals, useMe, useM
 import { Button, ChipGroup, Field, MoneyInput, Segmented } from '../../ui/controls'
 import { Sheet } from '../../ui/Sheet'
 import { txTypeLabel } from './describe'
+import { validateTx } from './validate'
 import s from './sheet.module.css'
 import type { TxPreset } from './TxSheetContext'
 
@@ -14,18 +15,6 @@ interface Props {
   open: boolean
   preset: TxPreset
   onClose: () => void
-}
-
-/** Validation lives here so it can be unit-tested apart from the form. */
-export function validateTx(
-  d: { type: TxType; amount: Cents | null; goalId: string | null; categoryId: string | null },
-  goalBalance: Cents,
-): string | null {
-  if (d.amount == null || d.amount <= 0) return 'Informe um valor maior que zero.'
-  if ((d.type === 'goal_in' || d.type === 'goal_out') && !d.goalId) return 'Escolha a meta.'
-  if (d.type === 'expense' && !d.categoryId) return 'Escolha a categoria.'
-  if (d.type === 'goal_out' && d.amount > goalBalance) return `A meta só tem ${formatBRL(goalBalance)}.`
-  return null
 }
 
 export function TransactionSheet({ open, preset, onClose }: Props) {

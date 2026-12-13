@@ -1,7 +1,7 @@
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { useRef, type ReactNode } from 'react'
-import { ease, reducedMotion } from './motion'
+import { clampRatio, ease, reducedMotion } from './motion'
 
 interface Props {
   ratio: number
@@ -13,8 +13,6 @@ interface Props {
   children?: ReactNode
   label?: string
 }
-
-export const clampRatio = (r: number) => (Number.isFinite(r) ? Math.min(1, Math.max(0, r)) : 0)
 
 /** Progress ring; the fill sweeps in with GSAP when the ratio changes. */
 export function Ring({ ratio, size = 88, stroke = 8, color = 'var(--c-lime)', delay = 0, children, label }: Props) {

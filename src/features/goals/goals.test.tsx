@@ -5,8 +5,7 @@ import { App } from '../../app/App'
 import { MemoryRepo } from '../../data/memoryRepo'
 import { goal } from '../../domain/fixtures'
 import { goalProgress } from '../../domain/goals'
-import { paceText } from './GoalCard'
-import { weddingTotals } from './WeddingList'
+import { paceText, weddingTotals } from './goalText'
 
 test('weddingTotals', () => {
   expect(weddingTotals([{ price: 100, bought: true }, { price: 300, bought: false }])).toEqual({ planned: 400, bought: 100 })

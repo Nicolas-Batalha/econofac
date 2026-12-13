@@ -16,15 +16,14 @@ export function DonutChart({ slices, size = 168, stroke = 18, label }: { slices:
   const r = (size - stroke) / 2
   const circ = 2 * Math.PI * r
   const gap = slices.filter((x) => x.value > 0).length > 1 ? 6 : 0
-  let offset = 0
   const arcs = slices
     .filter((x) => x.value > 0)
-    .map((x) => {
+    .reduce<(Slice & { len: number; offset: number })[]>((acc, x) => {
+      const prev = acc[acc.length - 1]
+      const offset = prev ? prev.offset + prev.len + gap : 0
       const len = (x.value / total) * circ
-      const a = { ...x, len: Math.max(0, len - gap), offset }
-      offset += len
-      return a
-    })
+      return [...acc, { ...x, len: Math.max(0, len - gap), offset }]
+    }, [])
 
   useGSAP(
     () => {

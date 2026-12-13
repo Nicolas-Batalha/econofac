@@ -1,19 +1,11 @@
 import { Link } from 'react-router'
-import { shortMonthYear } from '../../domain/dates'
 import type { GoalProgress } from '../../domain/goals'
+import { paceText } from './goalText'
 import { formatBRL } from '../../domain/money'
 import type { Goal } from '../../domain/types'
 import { Icon } from '../../ui/Icon'
 import { Ring } from '../../ui/Ring'
 import s from './goals.module.css'
-
-export function paceText(goal: Goal, p: GoalProgress): string | null {
-  if (goal.target <= 0) return null
-  if (p.remaining === 0) return 'Meta alcançada'
-  if (!goal.deadline || p.perMonth == null) return null
-  if (p.monthsLeft === 0) return `Faltam ${formatBRL(p.remaining)} para ${shortMonthYear(goal.deadline)}`
-  return `Guardem ${formatBRL(p.perMonth)} por mês até ${shortMonthYear(goal.deadline)}`
-}
 
 export function GoalCard({ goal, progress, index }: { goal: Goal; progress: GoalProgress; index: number }) {
   const pace = paceText(goal, progress)
