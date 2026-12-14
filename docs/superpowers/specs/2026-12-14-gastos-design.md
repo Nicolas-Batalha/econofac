@@ -35,7 +35,7 @@ Os lançamentos são manuais: cada gasto vai para a categoria que eles escolhem.
   - `spendingByCategory(txs, month, memberId|null)` devolve linhas `{categoryId|null, total, share}` em ordem decrescente e o total geral.
   - `monthDelta(cur, prev)` dá a variação em %, ou null quando o mês anterior é 0.
   - `categoryAverage(txs, categoryId, month, n=3)` dá a média dos n meses anteriores. A média é feita sobre todos os n meses: um mês sem gasto conta como zero e entra na divisão.
-- **Dados:** a migração 0003 adiciona `categories.color` (hex, padrão `#9AA391`) e amplia a lista de ícones permitidos. Mappers e repositórios passam a ler e gravar `color`, e a semente do modo demo ganha cores.
+- **Dados:** a migração 0003 adiciona `categories.color` (hex, opcional; quando vazio a interface usa a paleta atual pela posição) e amplia a lista de ícones permitidos. Mappers e repositórios passam a ler e gravar `color`, e a semente do modo demo ganha cores.
 - **Ícones novos de categoria:** `food`, `house`, `fuel`, `health`, `pet`, `shirt`, `gift`, `book`, `phone`, somados aos atuais (cart, bolt, party, bus, dots).
 - **Rotas:** `/gastos` e `/gastos/:categoryId`, onde o id `sem` representa "Sem categoria".
 - **Navegação (minha decisão):** a barra de baixo fica Início · Metas · [+] · Gastos · Mês. O Histórico sai da barra e vira um botão no topo da tela Gastos ("Ver todas"). Motivo: seis itens não cabem bem num celular de 360px.
