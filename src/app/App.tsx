@@ -9,6 +9,7 @@ import { AuthProvider } from '../features/auth/AuthProvider'
 import { CouplePage } from '../features/couple/CouplePage'
 import { GoalDetailPage } from '../features/goals/GoalDetailPage'
 import { GoalsPage } from '../features/goals/GoalsPage'
+import { SpendingPage } from '../features/spending/SpendingPage'
 import { HistoryPage } from '../features/history/HistoryPage'
 import { HomePage } from '../features/home/HomePage'
 import { MonthPage } from '../features/month/MonthPage'
@@ -30,6 +31,7 @@ export function AppRoutes() {
           <Route path="metas" element={<GoalsPage />} />
           <Route path="metas/:id" element={<GoalDetailPage />} />
           <Route path="mes" element={<MonthPage />} />
+          <Route path="gastos" element={<SpendingPage />} />
           <Route path="historico" element={<HistoryPage />} />
           <Route path="ajustes" element={<SettingsPage />} />
           <Route path="*" element={<HomePage />} />

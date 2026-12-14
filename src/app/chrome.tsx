@@ -7,8 +7,8 @@ import s from './layout.module.css'
 const items: { to: string; label: string; icon: IconName }[] = [
   { to: '/', label: 'Início', icon: 'home' },
   { to: '/metas', label: 'Metas', icon: 'target' },
+  { to: '/gastos', label: 'Gastos', icon: 'pie' },
   { to: '/mes', label: 'Mês', icon: 'calendar' },
-  { to: '/historico', label: 'Histórico', icon: 'list' },
 ]
 
 export function BottomNav() {
