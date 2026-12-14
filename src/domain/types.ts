@@ -3,7 +3,7 @@ export type Cents = number
 
 export type TxType = 'deposit' | 'expense' | 'goal_in' | 'goal_out'
 export type GoalIcon = 'house' | 'car' | 'license' | 'sofa' | 'rings' | 'plane' | 'piggy'
-export const CATEGORY_ICONS = ['cart', 'food', 'bolt', 'house', 'bus', 'fuel', 'health', 'pet', 'shirt', 'party', 'gift', 'book', 'phone', 'dots'] as const
+export const CATEGORY_ICONS = ['cart', 'food', 'bolt', 'house', 'bus', 'fuel', 'health', 'pet', 'shirt', 'party', 'gift', 'book', 'phone', 'makeup', 'dots'] as const
 export type CategoryIcon = (typeof CATEGORY_ICONS)[number]
 
 export interface Couple {
@@ -83,4 +83,27 @@ export interface WeddingItem {
   price: Cents
   bought: boolean
   sortOrder: number
+}
+
+export interface NeedList {
+  id: string
+  coupleId: string
+  name: string
+  icon: CategoryIcon
+  /** Category suggested when a purchase from this list is recorded as an expense. */
+  categoryId: string | null
+  sortOrder: number
+}
+
+export interface NeedItem {
+  id: string
+  coupleId: string
+  listId: string
+  name: string
+  /** Estimated price; null when unknown. */
+  price: Cents | null
+  /** Member who asked for it. */
+  requestedBy: string
+  boughtAt: string | null
+  createdAt: string
 }

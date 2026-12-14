@@ -20,6 +20,7 @@ const ICON_LABEL: Record<CategoryIcon, string> = {
   gift: 'Presentes',
   book: 'Estudos',
   phone: 'Celular',
+  makeup: 'Maquiagem',
   dots: 'Outros',
 }
 
