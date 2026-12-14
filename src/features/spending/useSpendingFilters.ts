@@ -1,6 +1,9 @@
 import { useSearchParams } from 'react-router'
 import { monthKey, todayISO } from '../../domain/dates'
 
+/** Route id for expenses without a category. */
+export const NO_CATEGORY = 'sem'
+
 /** Month and person live in the URL so the category detail and its back link keep them. */
 export function useSpendingFilters() {
   const [params, setParams] = useSearchParams()

@@ -14,7 +14,7 @@ import { ease, reducedMotion } from '../../ui/motion'
 import { MonthSwitcher } from '../history/MonthSwitcher'
 import { colorOf } from '../palette'
 import s from './spending.module.css'
-import { useSpendingFilters } from './useSpendingFilters'
+import { NO_CATEGORY, useSpendingFilters } from './useSpendingFilters'
 
 const ALL = 'all'
 
@@ -33,7 +33,7 @@ export function SpendingPage() {
     const category = categories[index]
     return {
       ...r,
-      key: r.categoryId ?? 'sem',
+      key: r.categoryId ?? NO_CATEGORY,
       name: category?.name ?? 'Sem categoria',
       icon: category?.icon ?? 'dots',
       color: colorOf(category, index),

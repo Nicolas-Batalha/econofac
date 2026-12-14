@@ -103,3 +103,16 @@
 .chev {
   color: var(--c-text-soft);
 }
+.detail {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border-radius: var(--r-lg);
+  margin-bottom: var(--s-5);
+}
+.txList {
+  display: grid;
+  gap: var(--s-2);
+}
