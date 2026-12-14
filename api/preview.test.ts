@@ -82,3 +82,15 @@ test('store fallbacks are not tried for other sites', async () => {
   expect(await (await call('https://loja.com/p')).json()).toEqual({ title: 'Loja', image: null, price: null })
   expect(fetchSpy).toHaveBeenCalledTimes(1)
 })
+
+test('uses the pasted URL for the fallback when the store redirects to a verification page', async () => {
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+    const u = String(input)
+    if (u.startsWith('https://api.mercadolibre.com/products/MLB1027172671'))
+      return Response.json({ name: 'iPhone 15', pictures: [{ url: 'https://http2.mlstatic.com/i.jpg' }], buy_box_winner: { price: 4999 } })
+    if (u.includes('account-verification')) return html('<title>Mercado Libre</title>')
+    return new Response(null, { status: 302, headers: { location: 'https://www.mercadolivre.com.br/gz/account-verification?go=x' } })
+  })
+  const res = await call('https://www.mercadolivre.com.br/apple-iphone-15/p/MLB1027172671')
+  expect(await res.json()).toEqual({ title: 'iPhone 15', image: 'https://http2.mlstatic.com/i.jpg', price: 499900 })
+})

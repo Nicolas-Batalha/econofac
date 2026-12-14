@@ -117,8 +117,10 @@ export async function GET(request: Request): Promise<Response> {
   let preview: LinkPreview = page.html ? parsePreview(page.html, page.url) : { title: null, image: null, price: null }
   if (!preview.image) {
     for (const fallback of [mercadoLivreFallback, amazonFallback]) {
-      const extra = await fallback(page.url, signal).catch((): Partial<LinkPreview> => ({}))
-      preview = { title: preview.title ?? extra.title ?? null, image: extra.image ?? null, price: preview.price ?? extra.price ?? null }
+      // Anti-bot pages redirect away from the product, so the URL the user pasted may be the one with the id.
+      const target = [page.url, url].find((u) => mercadoLivreId(u) ?? amazonAsin(u)) ?? page.url
+      const extra = await fallback(target, signal).catch((): Partial<LinkPreview> => ({}))
+      preview = { title: extra.title ?? preview.title, image: extra.image ?? null, price: preview.price ?? extra.price ?? null }
       if (preview.image) break
     }
   }
