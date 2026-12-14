@@ -33,7 +33,7 @@ export function TransactionSheet({ open, preset, onClose }: Props) {
   const [categoryId, setCategoryId] = useState<string | null>(edit?.categoryId ?? preset.categoryId ?? null)
   const [memberId, setMemberId] = useState<string | null>(edit?.memberId ?? null)
   const [date, setDate] = useState(edit?.date ?? todayISO())
-  const [note, setNote] = useState(edit?.note ?? '')
+  const [note, setNote] = useState(edit?.note ?? preset.note ?? '')
   const [isContribution, setIsContribution] = useState(edit?.isContribution ?? true)
   const [error, setError] = useState<string | null>(null)
 
@@ -60,6 +60,7 @@ export function TransactionSheet({ open, preset, onClose }: Props) {
     }
     try {
       await save.mutateAsync(input)
+      preset.onSaved?.()
       onClose()
     } catch (err) {
       setError(errorMessage(err))

@@ -1,0 +1,116 @@
+.actions {
+  display: flex;
+  gap: var(--s-2);
+}
+.pill {
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-weight: 600;
+  font-size: var(--t-14);
+}
+.pillMain {
+  background: var(--c-lime);
+  color: var(--c-lime-ink);
+}
+.pill:disabled {
+  opacity: 0.4;
+}
+.filters {
+  margin-bottom: var(--s-5);
+}
+.section {
+  background: var(--c-surface);
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  margin-bottom: var(--s-4);
+}
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-3);
+  color: var(--c-text-soft);
+}
+.sectionHead h2 {
+  flex: 1;
+  font-size: var(--t-16);
+  color: var(--c-text);
+}
+.estimate {
+  font-size: var(--t-14);
+  color: var(--c-text-soft);
+}
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 52px;
+  border-top: 1px solid var(--c-line);
+}
+.item:first-child {
+  border-top: 0;
+}
+.check {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: var(--r-pill);
+  border: 2px solid var(--c-line);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: var(--c-lime-ink);
+  position: relative;
+}
+.check::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.bought .check {
+  background: var(--c-lime);
+  border-color: var(--c-lime);
+}
+.itemName {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  border: 0;
+  background: none;
+  color: var(--c-text);
+  font: inherit;
+  padding: var(--s-3) 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bought .itemName,
+.bought .price {
+  color: var(--c-text-soft);
+  text-decoration: line-through;
+}
+.price {
+  font-size: var(--t-14);
+}
+.soft {
+  color: var(--c-text-soft);
+  font-size: var(--t-14);
+}
+.form {
+  display: grid;
+  gap: var(--s-4);
+}
+.error {
+  color: var(--c-danger);
+  font-size: var(--t-14);
+}

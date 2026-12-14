@@ -3,7 +3,13 @@ import type { Transaction } from '../../domain/types'
 import { TransactionSheet } from './TransactionSheet'
 
 /** Fields the caller may pre-fill (e.g. "Guardar" on a goal) or a full transaction to edit. */
-export type TxPreset = Partial<Pick<Transaction, 'type' | 'goalId' | 'categoryId' | 'amount'>> & { edit?: Transaction }
+export type TxPreset = Partial<Pick<Transaction, 'type' | 'goalId' | 'categoryId' | 'amount'>> & {
+  edit?: Transaction
+  /** Pre-fills Descrição. */
+  note?: string
+  /** Runs after the transaction is saved (not when the sheet is closed without saving). */
+  onSaved?: () => void
+}
 
 interface Ctx {
   open: (preset?: TxPreset) => void

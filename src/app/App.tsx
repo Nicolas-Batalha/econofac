@@ -10,6 +10,7 @@ import { CouplePage } from '../features/couple/CouplePage'
 import { GoalDetailPage } from '../features/goals/GoalDetailPage'
 import { GoalsPage } from '../features/goals/GoalsPage'
 import { CategorySpendingPage } from '../features/spending/CategorySpendingPage'
+import { NeedsPage } from '../features/needs/NeedsPage'
 import { SpendingPage } from '../features/spending/SpendingPage'
 import { HistoryPage } from '../features/history/HistoryPage'
 import { HomePage } from '../features/home/HomePage'
@@ -34,6 +35,7 @@ export function AppRoutes() {
           <Route path="mes" element={<MonthPage />} />
           <Route path="gastos" element={<SpendingPage />} />
           <Route path="gastos/:categoryId" element={<CategorySpendingPage />} />
+          <Route path="precisamos" element={<NeedsPage />} />
           <Route path="historico" element={<HistoryPage />} />
           <Route path="ajustes" element={<SettingsPage />} />
           <Route path="*" element={<HomePage />} />
