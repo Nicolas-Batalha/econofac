@@ -140,3 +140,29 @@
   color: var(--c-text-soft);
   margin-top: 2px;
 }
+.needs {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: var(--c-text);
+  text-decoration: none;
+}
+.needs > svg:first-child {
+  color: var(--c-peach);
+}
+.needs > svg:last-child {
+  color: var(--c-text-soft);
+}
+.needsText {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+.needsText span {
+  font-size: var(--t-14);
+  color: var(--c-text-soft);
+}

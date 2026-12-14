@@ -114,3 +114,57 @@
   color: var(--c-danger);
   font-size: var(--t-14);
 }
+.listBlock {
+  display: grid;
+  gap: var(--s-3);
+}
+.listRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.listIcon {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--c-surface-2);
+  color: var(--c-text);
+  display: grid;
+  place-items: center;
+}
+.listIcon[aria-expanded='true'] {
+  color: var(--c-lime);
+}
+.listInput {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--c-line);
+  color: var(--c-text);
+  font: inherit;
+}
+.iconBtn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--c-text-soft);
+  display: grid;
+  place-items: center;
+}
+.iconBtn:disabled {
+  opacity: 0.4;
+}
+.listMore {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-3);
+  background: var(--c-surface-2);
+  border-radius: var(--r-md);
+}

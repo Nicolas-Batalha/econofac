@@ -3,7 +3,8 @@ import { capitalize, monthKey, monthLabel, todayISO } from '../../domain/dates'
 import { goalProgress } from '../../domain/goals'
 import { formatBRL } from '../../domain/money'
 import { monthSummary } from '../../domain/plan'
-import { useBalances, useGoals, useMe, useMembers, useMonthPlan, useTransactions } from '../../data/queries'
+import { useBalances, useGoals, useMe, useMembers, useMonthPlan, useNeedItems, useTransactions } from '../../data/queries'
+import { needsSummary } from '../../domain/needs'
 import { AnimatedNumber } from '../../ui/AnimatedNumber'
 import { Avatar } from '../../ui/Avatar'
 import { EmptyState, ProgressBar } from '../../ui/controls'
@@ -103,6 +104,8 @@ export function HomePage() {
         )}
       </section>
 
+      <NeedsCard />
+
       <section className={s.section} aria-labelledby="metas">
         <div className={s.sectionHead}>
           <h2 id="metas">Metas</h2>
@@ -148,5 +151,24 @@ export function HomePage() {
         )}
       </section>
     </>
+  )
+}
+
+function NeedsCard() {
+  const items = useNeedItems().data
+  if (!items) return null
+  const { pending, estimate } = needsSummary(items)
+  return (
+    <Link to="/precisamos" className={s.needs}>
+      <Icon name="list" size={22} />
+      <span className={s.needsText}>
+        <b>Precisamos</b>
+        <span>
+          {pending === 0 ? 'Nada pendente' : `${pending} ${pending === 1 ? 'item' : 'itens'}`}
+          {estimate > 0 && ` · ~${formatBRL(estimate)}`}
+        </span>
+      </span>
+      <Icon name="chevronRight" size={18} />
+    </Link>
   )
 }

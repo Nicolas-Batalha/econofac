@@ -55,3 +55,37 @@ test('closing the expense sheet without saving leaves the item pending', async (
 })
 
 vi.setConfig({ testTimeout: 15000 })
+
+test('Home shows a Precisamos card with pending count and estimate', async () => {
+  render(<App repo={new MemoryRepo('demo')} initialPath="/" />)
+  const card = await screen.findByRole('link', { name: /Precisamos/ })
+  expect(card).toHaveTextContent('3 itens')
+  expect(card).toHaveTextContent('~R$ 300,00')
+})
+
+test('deleting a list asks first, with the item count', async () => {
+  const repo = open()
+  await userEvent.click(await screen.findByRole('button', { name: 'Listas' }))
+  const dialog = await screen.findByRole('dialog', { name: 'Listas' })
+  const confirm = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true)
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Excluir lista Casa' }))
+  expect(confirm).toHaveBeenLastCalledWith('Apagar a lista Casa e 2 itens?')
+  expect((await repo.listNeedLists()).map((l) => l.name)).toContain('Casa')
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Excluir lista Casa' }))
+  await waitFor(async () => expect((await repo.listNeedLists()).map((l) => l.name)).toEqual(['Maquiagem']))
+  confirm.mockRestore()
+})
+
+test('adding a list and linking it to a category', async () => {
+  const repo = open()
+  await userEvent.click(await screen.findByRole('button', { name: 'Listas' }))
+  const dialog = await screen.findByRole('dialog', { name: 'Listas' })
+  await userEvent.type(within(dialog).getByLabelText('Nova lista'), 'Pet')
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Adicionar lista' }))
+  await waitFor(async () => expect((await repo.listNeedLists()).map((l) => l.name)).toContain('Pet'))
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Ajustar lista Casa' }))
+  await userEvent.click(within(dialog).getByRole('radio', { name: 'Contas da casa' }))
+  const casa = async () => (await repo.listNeedLists()).find((l) => l.name === 'Casa')
+  const contas = (await repo.listCategories()).find((c) => c.name === 'Contas da casa')!
+  await waitFor(async () => expect((await casa())?.categoryId).toBe(contas.id))
+})
