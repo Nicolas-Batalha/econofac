@@ -63,6 +63,7 @@ async function fetchPage(start: string, signal: AbortSignal): Promise<{ url: str
       continue
     }
     const html = res.ok && (res.headers.get('content-type') ?? '').includes('html') ? await readCapped(res) : null
+    console.info('preview page', new URL(url).hostname, new URL(url).pathname.slice(0, 60), res.status, html?.length ?? 0)
     return { url, html }
   }
   return { url, html: null }
@@ -76,7 +77,10 @@ async function mercadoLivreFallback(url: string, signal: AbortSignal): Promise<P
   const ml = mercadoLivreId(url)
   if (!ml) return {}
   const res = await fetch(`https://api.mercadolibre.com/${ml.kind === 'item' ? 'items' : 'products'}/${ml.id}`, { signal })
-  if (!res.ok) return {}
+  if (!res.ok) {
+    console.info('preview ml-api', ml.kind, res.status)
+    return {}
+  }
   type MlResponse = { title?: unknown; name?: unknown; price?: unknown; pictures?: { secure_url?: unknown; url?: unknown }[]; buy_box_winner?: { price?: unknown } }
   const data = (await res.json()) as MlResponse
   const pic = data.pictures?.[0]
