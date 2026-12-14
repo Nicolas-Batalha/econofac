@@ -1,4 +1,5 @@
 .allLink {
+  text-decoration: none;
   font-size: var(--t-14);
   font-weight: 600;
   color: var(--c-lime);
