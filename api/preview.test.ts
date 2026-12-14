@@ -36,3 +36,49 @@ test('follows a redirect only to a safe host', async () => {
   vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 302, headers: { location: 'https://evil.com/x' } }))
   expect((await call('https://loja.com/p')).status).toBe(502)
 })
+
+const html = (body: string) => new Response(body, { headers: { 'content-type': 'text/html' } })
+
+test('follows several redirects (short links) to the product page', async () => {
+  vi.spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(new Response(null, { status: 301, headers: { location: 'https://loja.com/a' } }))
+    .mockResolvedValueOnce(new Response(null, { status: 302, headers: { location: '/b' } }))
+    .mockResolvedValueOnce(new Response(null, { status: 302, headers: { location: '/c' } }))
+    .mockResolvedValueOnce(new Response(null, { status: 302, headers: { location: '/d' } }))
+    .mockResolvedValueOnce(html('<meta property="og:image" content="/p.jpg">'))
+  const res = await call('https://lnk.to/x')
+  expect((await res.json()).image).toBe('https://loja.com/p.jpg')
+})
+
+test('Mercado Livre page without photo falls back to the public API', async () => {
+  const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+    const u = String(input)
+    if (u.startsWith('https://api.mercadolibre.com/items/MLB123456789'))
+      return Response.json({ title: 'Panela', price: 99.9, pictures: [{ secure_url: 'https://http2.mlstatic.com/p.jpg' }] })
+    return new Response('blocked', { status: 403 })
+  })
+  const res = await call('https://produto.mercadolivre.com.br/MLB-123456789-panela-_JM')
+  expect(res.status).toBe(200)
+  expect(await res.json()).toEqual({ title: 'Panela', image: 'https://http2.mlstatic.com/p.jpg', price: 9990 })
+  expect(fetchSpy).toHaveBeenCalledTimes(2)
+})
+
+test('Amazon page without photo falls back to the ASIN image, rejecting the 1x1 placeholder', async () => {
+  const big = new Uint8Array(5000)
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+    const u = String(input)
+    if (u.includes('/images/P/B09SWTG9GF')) return new Response(big)
+    if (u.includes('/images/P/')) return new Response(new Uint8Array(43))
+    return html('<title>Amazon.com.br</title>')
+  })
+  const ok = await call('https://www.amazon.com.br/dp/B09SWTG9GF')
+  expect((await ok.json()).image).toBe('https://images-na.ssl-images-amazon.com/images/P/B09SWTG9GF.01.LZZZZZZZ.jpg')
+  const none = await call('https://www.amazon.com.br/dp/B000000000')
+  expect((await none.json()).image).toBeNull()
+})
+
+test('store fallbacks are not tried for other sites', async () => {
+  const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(html('<title>Loja</title>'))
+  expect(await (await call('https://loja.com/p')).json()).toEqual({ title: 'Loja', image: null, price: null })
+  expect(fetchSpy).toHaveBeenCalledTimes(1)
+})

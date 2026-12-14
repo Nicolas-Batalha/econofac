@@ -1,9 +1,11 @@
 import { lookup } from 'node:dns/promises'
-import { isPrivateAddress, isSafeUrl, parsePreview } from '../src/domain/linkPreview.js'
+import { amazonAsin, isPrivateAddress, isSafeUrl, mercadoLivreId, parsePreview, type LinkPreview } from '../src/domain/linkPreview.js'
 
-const TIMEOUT_MS = 5000
-const MAX_BYTES = 512 * 1024
-const MAX_REDIRECTS = 3
+const TIMEOUT_MS = 6000
+const MAX_BYTES = 2 * 1024 * 1024
+const MAX_REDIRECTS = 5
+const BROWSER_UA =
+  'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36'
 
 const json = (body: unknown, status = 200, cache = false) =>
   new Response(JSON.stringify(body), {
@@ -38,35 +40,84 @@ async function readCapped(res: Response): Promise<string> {
   return new TextDecoder().decode(Buffer.concat(chunks).subarray(0, MAX_BYTES))
 }
 
-/** GET /api/preview?url=… → { title, image, price } read from the store page's meta tags. */
+class UnsafeRedirect extends Error {}
+
+/** Follows redirects by hand (re-checking every hop) and returns the final URL with its HTML, if any. */
+async function fetchPage(start: string, signal: AbortSignal): Promise<{ url: string; html: string | null }> {
+  let url = start
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    const res = await fetch(url, {
+      redirect: 'manual',
+      signal,
+      headers: {
+        'user-agent': BROWSER_UA,
+        accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'accept-language': 'pt-BR,pt;q=0.9,en;q=0.5',
+      },
+    })
+    if (res.status >= 300 && res.status < 400) {
+      const next = res.headers.get('location')
+      if (!next) break
+      url = new URL(next, url).href
+      if (!isSafeUrl(url) || !(await resolvesPublic(new URL(url).hostname))) throw new UnsafeRedirect()
+      continue
+    }
+    const html = res.ok && (res.headers.get('content-type') ?? '').includes('html') ? await readCapped(res) : null
+    return { url, html }
+  }
+  return { url, html: null }
+}
+
+const str = (v: unknown) => (typeof v === 'string' && v ? v : null)
+const cents = (v: unknown) => (typeof v === 'number' && v > 0 ? Math.round(v * 100) : null)
+
+/** Mercado Livre's public API, used when the page itself gives no photo. */
+async function mercadoLivreFallback(url: string, signal: AbortSignal): Promise<Partial<LinkPreview>> {
+  const ml = mercadoLivreId(url)
+  if (!ml) return {}
+  const res = await fetch(`https://api.mercadolibre.com/${ml.kind === 'item' ? 'items' : 'products'}/${ml.id}`, { signal })
+  if (!res.ok) return {}
+  type MlResponse = { title?: unknown; name?: unknown; price?: unknown; pictures?: { secure_url?: unknown; url?: unknown }[]; buy_box_winner?: { price?: unknown } }
+  const data = (await res.json()) as MlResponse
+  const pic = data.pictures?.[0]
+  return {
+    title: str(data.title) ?? str(data.name),
+    image: str(pic?.secure_url) ?? str(pic?.url),
+    price: cents(data.price) ?? cents(data.buy_box_winner?.price),
+  }
+}
+
+/** Amazon serves a product photo by ASIN; a missing one comes back as a tiny 1×1 placeholder. */
+async function amazonFallback(url: string, signal: AbortSignal): Promise<Partial<LinkPreview>> {
+  const asin = amazonAsin(url)
+  if (!asin) return {}
+  const image = `https://images-na.ssl-images-amazon.com/images/P/${asin}.01.LZZZZZZZ.jpg`
+  const res = await fetch(image, { signal })
+  const bytes = res.ok ? (await res.arrayBuffer()).byteLength : 0
+  return bytes > 1000 ? { image } : {}
+}
+
+/** GET /api/preview?url=… → { title, image, price } read from the store page (or the store's API). */
 export async function GET(request: Request): Promise<Response> {
-  let url = new URL(request.url).searchParams.get('url') ?? ''
+  const url = new URL(request.url).searchParams.get('url') ?? ''
   if (!isSafeUrl(url) || !(await resolvesPublic(new URL(url).hostname))) return json({ error: 'invalid_url' }, 400)
 
   const signal = AbortSignal.timeout(TIMEOUT_MS)
+  let page: { url: string; html: string | null } = { url, html: null }
   try {
-    for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-      const res = await fetch(url, {
-        redirect: 'manual',
-        signal,
-        headers: {
-          'user-agent': 'Mozilla/5.0 (compatible; JuntinhosPreview/1.0)',
-          accept: 'text/html,application/xhtml+xml',
-          'accept-language': 'pt-BR,pt;q=0.9',
-        },
-      })
-      if (res.status >= 300 && res.status < 400) {
-        const next = res.headers.get('location')
-        if (!next) break
-        url = new URL(next, url).href
-        if (!isSafeUrl(url) || !(await resolvesPublic(new URL(url).hostname))) return json({ error: 'unsafe_redirect' }, 502)
-        continue
-      }
-      if (!res.ok || !(res.headers.get('content-type') ?? '').includes('html')) return json({ error: 'no_preview' }, 502)
-      return json(parsePreview(await readCapped(res), url), 200, true)
-    }
-    return json({ error: 'too_many_redirects' }, 502)
-  } catch {
-    return json({ error: 'fetch_failed' }, 504)
+    page = await fetchPage(url, signal)
+  } catch (e) {
+    if (e instanceof UnsafeRedirect) return json({ error: 'unsafe_redirect' }, 502)
   }
+
+  let preview: LinkPreview = page.html ? parsePreview(page.html, page.url) : { title: null, image: null, price: null }
+  if (!preview.image) {
+    for (const fallback of [mercadoLivreFallback, amazonFallback]) {
+      const extra = await fallback(page.url, signal).catch((): Partial<LinkPreview> => ({}))
+      preview = { title: preview.title ?? extra.title ?? null, image: extra.image ?? null, price: preview.price ?? extra.price ?? null }
+      if (preview.image) break
+    }
+  }
+  if (!page.html && !preview.image) return json({ error: 'no_preview' }, 502)
+  return json(preview, 200, true)
 }
