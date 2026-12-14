@@ -139,7 +139,7 @@ export class SupabaseRepo implements Repository {
     return data.map(toCategory)
   }
   async saveCategory(c: CategoryInput) {
-    const row = { id: c.id, couple_id: await this.coupleId(), name: c.name, icon: c.icon, sort_order: c.sortOrder }
+    const row = { id: c.id, couple_id: await this.coupleId(), name: c.name, icon: c.icon, color: c.color ?? null, sort_order: c.sortOrder }
     const { data, error } = await this.db.from('categories').upsert(stripUndefined(row)).select().single<CategoryRow>()
     fail(error)
     return toCategory(data)

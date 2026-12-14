@@ -3,7 +3,8 @@ export type Cents = number
 
 export type TxType = 'deposit' | 'expense' | 'goal_in' | 'goal_out'
 export type GoalIcon = 'house' | 'car' | 'license' | 'sofa' | 'rings' | 'plane' | 'piggy'
-export type CategoryIcon = 'cart' | 'bolt' | 'party' | 'bus' | 'dots'
+export const CATEGORY_ICONS = ['cart', 'food', 'bolt', 'house', 'bus', 'fuel', 'health', 'pet', 'shirt', 'party', 'gift', 'book', 'phone', 'dots'] as const
+export type CategoryIcon = (typeof CATEGORY_ICONS)[number]
 
 export interface Couple {
   id: string
@@ -33,6 +34,8 @@ export interface Category {
   coupleId: string
   name: string
   icon: CategoryIcon
+  /** Hex colour chosen by the couple; null means "use the palette by position". */
+  color: string | null
   sortOrder: number
 }
 

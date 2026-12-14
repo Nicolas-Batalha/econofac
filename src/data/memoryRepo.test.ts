@@ -71,3 +71,11 @@ describe('MemoryRepo money', () => {
     expect(b.free).toBeGreaterThan(0)
   })
 })
+
+test('category keeps chosen colour and icon', async () => {
+  const { repo } = await coupleWithOne()
+  const [first] = await repo.listCategories()
+  await repo.saveCategory({ ...first, color: '#8FD3FF', icon: 'pet' })
+  const saved = (await repo.listCategories()).find((c) => c.id === first.id)
+  expect(saved).toMatchObject({ color: '#8FD3FF', icon: 'pet' })
+})

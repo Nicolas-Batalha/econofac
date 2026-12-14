@@ -4,7 +4,7 @@ import type { Category, Couple, Goal, Member, MonthPlan, Transaction, WeddingIte
 export interface CoupleRow { id: string; name: string; invite_code: string }
 export interface MemberRow { id: string; couple_id: string; name: string; color: string }
 export interface GoalRow { id: string; couple_id: string; name: string; icon: Goal['icon']; target: number; deadline: string | null; sort_order: number }
-export interface CategoryRow { id: string; couple_id: string; name: string; icon: Category['icon']; sort_order: number }
+export interface CategoryRow { id: string; couple_id: string; name: string; icon: Category['icon']; color: string | null; sort_order: number }
 export interface TransactionRow {
   id: string; couple_id: string; type: Transaction['type']; amount: number; category_id: string | null; goal_id: string | null
   member_id: string; date: string; note: string | null; is_contribution: boolean; created_at: string
@@ -20,7 +20,7 @@ export const toMember = (r: MemberRow): Member => ({ id: r.id, coupleId: r.coupl
 export const toGoal = (r: GoalRow): Goal => ({
   id: r.id, coupleId: r.couple_id, name: r.name, icon: r.icon, target: Number(r.target), deadline: r.deadline, sortOrder: r.sort_order,
 })
-export const toCategory = (r: CategoryRow): Category => ({ id: r.id, coupleId: r.couple_id, name: r.name, icon: r.icon, sortOrder: r.sort_order })
+export const toCategory = (r: CategoryRow): Category => ({ id: r.id, coupleId: r.couple_id, name: r.name, icon: r.icon, color: r.color ?? null, sortOrder: r.sort_order })
 export const toTransaction = (r: TransactionRow): Transaction => ({
   id: r.id, coupleId: r.couple_id, type: r.type, amount: Number(r.amount), categoryId: r.category_id, goalId: r.goal_id,
   memberId: r.member_id, date: r.date, note: r.note, isContribution: r.is_contribution, createdAt: r.created_at,

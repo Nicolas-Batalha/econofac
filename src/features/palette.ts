@@ -1,5 +1,10 @@
-/** Category colours for charts, picked to stay distinct on the dark surface. */
-const CATEGORY_COLORS = ['#C6F432', '#FFB38A', '#8FD3FF', '#C9A7FF', '#F5E07A', '#7FE0B5', '#FF8FB1']
-export const NONE_COLOR = '#6B7363'
+import { CATEGORY_COLORS, NONE_COLOR } from '../domain/colors'
+import type { Category } from '../domain/types'
+
+export { CATEGORY_COLORS, NONE_COLOR }
 
 export const categoryColor = (index: number): string => CATEGORY_COLORS[index % CATEGORY_COLORS.length]
+
+/** The colour a category is drawn in: its own, else the palette by position; grey for "Sem categoria". */
+export const colorOf = (category: Category | undefined, index: number): string =>
+  category ? (category.color ?? categoryColor(index)) : NONE_COLOR

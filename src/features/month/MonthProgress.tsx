@@ -4,7 +4,7 @@ import type { Category, Member, MonthPlan } from '../../domain/types'
 import { Avatar } from '../../ui/Avatar'
 import { ProgressBar } from '../../ui/controls'
 import { DonutChart } from '../../ui/DonutChart'
-import { categoryColor, NONE_COLOR } from '../palette'
+import { colorOf, NONE_COLOR } from '../palette'
 import s from './month.module.css'
 
 interface Props {
@@ -20,7 +20,7 @@ export function MonthProgress({ plan, summary, members, categories }: Props) {
     ...categories.map((c, i) => ({
       id: c.id,
       name: c.name,
-      color: categoryColor(i),
+      color: colorOf(c, i),
       spent: summary.spentByCategory[c.id] ?? 0,
       limit: plan.categoryLimits.find((l) => l.categoryId === c.id)?.limit ?? 0,
     })),

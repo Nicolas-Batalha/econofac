@@ -1,4 +1,5 @@
 import { addMonths, monthKey, todayISO } from '../domain/dates'
+import { CATEGORY_COLORS } from '../domain/colors'
 import type { Category, Couple, Goal, Member, MonthPlan, Transaction, WeddingItem } from '../domain/types'
 import {
   RepoError,
@@ -143,7 +144,7 @@ export class MemoryRepo implements Repository {
     return this.s.categories.filter((x) => x.coupleId === c).sort(byOrder)
   }
   async saveCategory(x: CategoryInput) {
-    return this.upsert('categories', this.s.categories, x, 'k')
+    return this.upsert('categories', this.s.categories, { ...x, color: x.color ?? null }, 'k')
   }
   async deleteCategory(id: string) {
     this.s.categories = this.s.categories.filter((x) => x.id !== id)
@@ -235,7 +236,7 @@ function defaultGoals(coupleId: string): Goal[] {
 }
 
 function defaultCategories(coupleId: string): Category[] {
-  const k = (name: string, icon: Category['icon'], i: number): Category => ({ id: uid('k'), coupleId, name, icon, sortOrder: i })
+  const k = (name: string, icon: Category['icon'], i: number): Category => ({ id: uid('k'), coupleId, name, icon, color: CATEGORY_COLORS[i], sortOrder: i })
   return [k('Mercado', 'cart', 0), k('Contas da casa', 'bolt', 1), k('Lazer', 'party', 2), k('Transporte', 'bus', 3), k('Outros', 'dots', 4)]
 }
 

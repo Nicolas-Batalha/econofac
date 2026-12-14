@@ -5,6 +5,9 @@ import { AnimatedNumber } from './AnimatedNumber'
 import { MoneyInput } from './controls'
 import { Ring } from './Ring'
 import { Sheet } from './Sheet'
+import { Icon } from './Icon'
+import { CATEGORY_ICONS } from '../domain/types'
+import { CATEGORY_COLORS, colorOf, NONE_COLOR } from '../features/palette'
 
 describe('Ring', () => {
   test('clamps ratio', () => {
@@ -50,4 +53,20 @@ test('Sheet closes on Escape', async () => {
   expect(screen.getByRole('dialog', { name: 'Nova' })).toBeInTheDocument()
   await userEvent.keyboard('{Escape}')
   expect(onClose).toHaveBeenCalled()
+})
+
+describe('category icons and colours', () => {
+  test('every category icon draws something', () => {
+    for (const name of CATEGORY_ICONS) {
+      const { container, unmount } = render(<Icon name={name} />)
+      expect(container.querySelector('svg')?.childElementCount, name).toBeGreaterThan(0)
+      unmount()
+    }
+  })
+  test('colorOf falls back to palette, and to grey for no category', () => {
+    const cat = { id: 'k', coupleId: 'c', name: 'X', icon: 'cart' as const, sortOrder: 0, color: null }
+    expect(colorOf(undefined, 0)).toBe(NONE_COLOR)
+    expect(colorOf(cat, 1)).toBe(CATEGORY_COLORS[1])
+    expect(colorOf({ ...cat, color: '#123456' }, 1)).toBe('#123456')
+  })
 })

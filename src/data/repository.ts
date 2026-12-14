@@ -3,7 +3,7 @@ import type { Category, Couple, Goal, Member, MonthPlan, Transaction, WeddingIte
 export type Table = 'transactions' | 'goals' | 'categories' | 'month_plans' | 'wedding_items' | 'members' | 'couples'
 
 export type GoalInput = Omit<Goal, 'id' | 'coupleId'> & { id?: string }
-export type CategoryInput = Omit<Category, 'id' | 'coupleId'> & { id?: string }
+export type CategoryInput = Omit<Category, 'id' | 'coupleId' | 'color'> & { id?: string; color?: string | null }
 export type TransactionInput = Omit<Transaction, 'id' | 'coupleId' | 'createdAt'> & { id?: string }
 export type MonthPlanInput = Omit<MonthPlan, 'id' | 'coupleId'>
 export type WeddingItemInput = Omit<WeddingItem, 'id' | 'coupleId'> & { id?: string }
