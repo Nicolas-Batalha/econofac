@@ -1,8 +1,6 @@
-.actions {
-  display: flex;
-  gap: var(--s-2);
-}
 .pill {
+  white-space: nowrap;
+  flex: none;
   min-height: 44px;
   padding: 0 var(--s-4);
   border: 0;
@@ -20,7 +18,22 @@
   opacity: 0.4;
 }
 .filters {
+  display: grid;
+  gap: var(--s-2);
   margin-bottom: var(--s-5);
+}
+.editLists {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-lime);
+  font-weight: 600;
+  font-size: var(--t-14);
 }
 .section {
   background: var(--c-surface);

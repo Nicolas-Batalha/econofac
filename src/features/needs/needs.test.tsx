@@ -65,7 +65,7 @@ test('Home shows a Precisamos card with pending count and estimate', async () =>
 
 test('deleting a list asks first, with the item count', async () => {
   const repo = open()
-  await userEvent.click(await screen.findByRole('button', { name: 'Listas' }))
+  await userEvent.click(await screen.findByRole('button', { name: 'Editar listas' }))
   const dialog = await screen.findByRole('dialog', { name: 'Listas' })
   const confirm = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true)
   await userEvent.click(within(dialog).getByRole('button', { name: 'Excluir lista Casa' }))
@@ -78,7 +78,7 @@ test('deleting a list asks first, with the item count', async () => {
 
 test('adding a list and linking it to a category', async () => {
   const repo = open()
-  await userEvent.click(await screen.findByRole('button', { name: 'Listas' }))
+  await userEvent.click(await screen.findByRole('button', { name: 'Editar listas' }))
   const dialog = await screen.findByRole('dialog', { name: 'Listas' })
   await userEvent.type(within(dialog).getByLabelText('Nova lista'), 'Pet')
   await userEvent.click(within(dialog).getByRole('button', { name: 'Adicionar lista' }))

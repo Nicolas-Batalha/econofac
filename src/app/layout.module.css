@@ -69,6 +69,7 @@
   font-size: var(--t-28);
 }
 .back {
+  flex: none;
   width: 44px;
   height: 44px;
   display: grid;

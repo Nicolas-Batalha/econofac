@@ -30,7 +30,8 @@ export function NeedsPage() {
   const [managing, setManaging] = useState(false)
   const root = useRef<HTMLDivElement>(null)
 
-  const shown = useMemo(() => visibleItems(items ?? [], new Date()), [items])
+  const [now] = useState(() => new Date())
+  const shown = useMemo(() => visibleItems(items ?? [], now), [items, now])
   const sections = (lists ?? [])
     .filter((l) => filter === ALL || l.id === filter)
     .map((l) => {
@@ -57,14 +58,9 @@ export function NeedsPage() {
         title="Precisamos"
         back="/"
         action={
-          <div className={s.actions}>
-            <button type="button" className={s.pill} onClick={() => setManaging(true)}>
-              Listas
-            </button>
-            <button type="button" className={`${s.pill} ${s.pillMain}`} onClick={newItem} disabled={!lists?.length}>
-              + Item
-            </button>
-          </div>
+          <button type="button" className={`${s.pill} ${s.pillMain}`} onClick={newItem} disabled={!lists?.length}>
+            + Item
+          </button>
         }
       />
 
@@ -74,14 +70,19 @@ export function NeedsPage() {
         </EmptyState>
       )}
 
-      {lists && lists.length > 1 && (
+      {lists && lists.length > 0 && (
         <div className={s.filters}>
-          <ChipGroup
-            label="Lista"
-            value={filter}
-            onChange={setFilter}
-            options={[{ value: ALL, label: 'Tudo' }, ...lists.map((l) => ({ value: l.id, label: l.name, icon: l.icon }))]}
-          />
+          {lists.length > 1 && (
+            <ChipGroup
+              label="Lista"
+              value={filter}
+              onChange={setFilter}
+              options={[{ value: ALL, label: 'Tudo' }, ...lists.map((l) => ({ value: l.id, label: l.name, icon: l.icon }))]}
+            />
+          )}
+          <button type="button" className={s.editLists} onClick={() => setManaging(true)}>
+            <Icon name="edit" size={16} /> Editar listas
+          </button>
         </div>
       )}
 
