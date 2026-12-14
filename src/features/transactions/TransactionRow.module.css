@@ -51,3 +51,10 @@
 .move {
   color: var(--c-text-soft);
 }
+
+.row {
+  transition: transform 0.12s ease;
+}
+.row:active {
+  transform: scale(0.98);
+}

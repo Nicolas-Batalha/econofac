@@ -70,3 +70,22 @@ describe('category icons and colours', () => {
     expect(colorOf({ ...cat, color: '#123456' }, 1)).toBe('#123456')
   })
 })
+
+test('Sheet closes when its header is swiped down far enough', async () => {
+  const { fireEvent } = await import('@testing-library/react')
+  const onClose = vi.fn()
+  render(
+    <Sheet open onClose={onClose} title="Arrastar">
+      <p>conteúdo</p>
+    </Sheet>,
+  )
+  const head = screen.getByRole('heading', { name: 'Arrastar' })
+  fireEvent.pointerDown(head, { clientY: 100, pointerId: 1 })
+  fireEvent.pointerMove(head, { clientY: 140, pointerId: 1 })
+  fireEvent.pointerUp(head, { pointerId: 1 })
+  expect(onClose).not.toHaveBeenCalled()
+  fireEvent.pointerDown(head, { clientY: 100, pointerId: 1 })
+  fireEvent.pointerMove(head, { clientY: 260, pointerId: 1 })
+  fireEvent.pointerUp(head, { pointerId: 1 })
+  expect(onClose).toHaveBeenCalledTimes(1)
+})

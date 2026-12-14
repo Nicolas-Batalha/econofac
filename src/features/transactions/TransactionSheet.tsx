@@ -6,6 +6,7 @@ import { errorMessage } from '../../data/errors'
 import { useBalances, useCategories, useDeleteTransaction, useGoals, useMe, useMembers, useSaveTransaction } from '../../data/queries'
 import { Button, ChipGroup, Field, MoneyInput, Segmented } from '../../ui/controls'
 import { Sheet } from '../../ui/Sheet'
+import { haptic } from '../../ui/viewport'
 import { txTypeLabel } from './describe'
 import { validateTx } from './validate'
 import s from './sheet.module.css'
@@ -60,6 +61,7 @@ export function TransactionSheet({ open, preset, onClose }: Props) {
     }
     try {
       await save.mutateAsync(input)
+      haptic()
       preset.onSaved?.()
       onClose()
     } catch (err) {

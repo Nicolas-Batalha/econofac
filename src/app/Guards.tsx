@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { Navigate, Outlet } from 'react-router'
 import { useMe, useRealtimeSync } from '../data/queries'
 import { useAuth } from '../features/auth/AuthProvider'
@@ -32,7 +33,10 @@ export function AppShell() {
   return (
     <TxSheetProvider>
       <main className={s.app}>
-        <Outlet />
+        {/* Keeps the nav on screen while a lazily loaded screen arrives. */}
+        <Suspense fallback={null}>
+          <Outlet />
+        </Suspense>
       </main>
       <BottomNav />
     </TxSheetProvider>

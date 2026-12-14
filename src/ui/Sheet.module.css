@@ -1,6 +1,9 @@
 .backdrop {
   position: fixed;
-  inset: 0;
+  inset: auto 0 auto 0;
+  /* Follow the visual viewport so the sheet sits above the iOS keyboard. */
+  top: var(--vvt, 0);
+  height: var(--vvh, 100dvh);
   z-index: 50;
   background: rgb(0 0 0 / 0.6);
   display: flex;
@@ -10,7 +13,7 @@
 .panel {
   width: 100%;
   max-width: var(--col-max);
-  max-height: 92dvh;
+  max-height: calc(var(--vvh, 100dvh) - 24px);
   overflow-y: auto;
   overflow-x: hidden;
   background: var(--c-surface);
@@ -42,4 +45,9 @@
   border: 0;
   border-radius: var(--r-pill);
   background: var(--c-surface-2);
+}
+.dragZone {
+  touch-action: none;
+  margin: calc(var(--s-3) * -1) calc(var(--s-5) * -1) 0;
+  padding: var(--s-3) var(--s-5) 0;
 }

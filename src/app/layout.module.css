@@ -84,3 +84,8 @@
   text-align: center;
   margin-top: var(--s-6);
 }
+
+/* While the keyboard is up the bottom nav would ride on top of it. */
+:global(html[data-kb='open']) .nav {
+  display: none;
+}

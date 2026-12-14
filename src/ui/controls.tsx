@@ -24,6 +24,13 @@ interface FieldProps extends InputHTMLAttributes<HTMLInputElement> {
   error?: string | null
 }
 
+/** Keyboard hints phones use: capitalise prose, never addresses; "done" instead of a bare return key. */
+function keyboardDefaults(type: string | undefined): Partial<InputHTMLAttributes<HTMLInputElement>> {
+  if (type === 'email' || type === 'url' || type === 'password') return { autoCapitalize: 'none', autoCorrect: 'off', spellCheck: false, enterKeyHint: 'done' }
+  if (type === 'date') return {}
+  return { autoCapitalize: 'sentences', enterKeyHint: 'done' }
+}
+
 export function Field({ label, hint, error, id, ...rest }: FieldProps) {
   const auto = useId()
   const fid = id ?? auto
@@ -32,7 +39,7 @@ export function Field({ label, hint, error, id, ...rest }: FieldProps) {
       <label htmlFor={fid} className={s.label}>
         {label}
       </label>
-      <input id={fid} className={s.input} aria-invalid={error ? true : undefined} aria-describedby={error || hint ? `${fid}-m` : undefined} {...rest} />
+      <input id={fid} className={s.input} aria-invalid={error ? true : undefined} aria-describedby={error || hint ? `${fid}-m` : undefined} {...keyboardDefaults(rest.type)} {...rest} />
       {error ? (
         <p id={`${fid}-m`} className={s.error} role="alert">
           {error}
@@ -77,6 +84,7 @@ export function MoneyInput({ label, value, onChange, big, autoFocus, error }: Mo
           id={id}
           className={s.moneyInput}
           inputMode="decimal"
+          enterKeyHint="done"
           autoComplete="off"
           placeholder="0,00"
           value={text}

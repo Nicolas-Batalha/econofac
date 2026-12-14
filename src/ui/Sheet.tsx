@@ -1,5 +1,5 @@
 import gsap from 'gsap'
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Icon } from './Icon'
 import { ease, reducedMotion } from './motion'
@@ -20,6 +20,8 @@ export function Sheet({ open, onClose, title, children }: Props) {
   const backdrop = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const returnFocus = useRef<Element | null>(null)
+  const drag = useRef<{ y: number; dy: number } | null>(null)
+  const titleId = useId()
 
   if (open && !mounted) setMounted(true)
 
@@ -78,17 +80,49 @@ export function Sheet({ open, onClose, title, children }: Props) {
     }
   }
 
+  // Keep the focused field visible once the keyboard has finished opening.
+  const onFocus = (e: React.FocusEvent) => {
+    const t = e.target as HTMLElement
+    if (!t.matches('input:not([type=checkbox]):not([type=radio]), textarea, select')) return
+    window.setTimeout(() => t.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' }), 300)
+  }
+
+  // Swipe the grip/header down to close, like native sheets.
+  const onPointerDown = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest('button')) return
+    drag.current = { y: e.clientY, dy: 0 }
+    ;(e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId)
+  }
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (!drag.current || !panel.current) return
+    drag.current.dy = Math.max(0, e.clientY - drag.current.y)
+    panel.current.style.transform = `translateY(${drag.current.dy}px)`
+  }
+  const onPointerUp = () => {
+    const d = drag.current
+    drag.current = null
+    if (!d || !panel.current) return
+    if (d.dy > 90) {
+      onClose()
+      return
+    }
+    if (reducedMotion()) panel.current.style.transform = ''
+    else gsap.to(panel.current, { y: 0, duration: 0.25, ease: ease.out, onComplete: () => panel.current && (panel.current.style.transform = '') })
+  }
+
   return createPortal(
     <div ref={backdrop} className={s.backdrop} onMouseDown={(e) => e.target === e.currentTarget && onClose()} onKeyDown={onKeyDown}>
-      <div ref={panel} className={s.panel} role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-        <div className={s.grip} aria-hidden />
-        <div className={s.head}>
-          <h2 id="sheet-title" className={s.title}>
+      <div ref={panel} className={s.panel} role="dialog" aria-modal="true" aria-labelledby={titleId} onFocus={onFocus}>
+        <div className={s.dragZone} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
+          <div className={s.grip} aria-hidden />
+          <div className={s.head}>
+            <h2 id={titleId} className={s.title}>
             {title}
           </h2>
-          <button type="button" className={s.close} onClick={onClose} aria-label="Fechar">
-            <Icon name="close" size={20} />
-          </button>
+            <button type="button" className={s.close} onClick={onClose} aria-label="Fechar">
+              <Icon name="close" size={20} />
+            </button>
+          </div>
         </div>
         {children}
       </div>

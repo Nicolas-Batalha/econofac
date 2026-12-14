@@ -21,6 +21,8 @@ body {
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
+  /* Installed app: no rubber-band of the whole page; inner scrollers keep theirs. */
+  overscroll-behavior-y: none;
 }
 h1,
 h2,
@@ -43,6 +45,24 @@ textarea {
 }
 button {
   cursor: pointer;
+}
+/* No double-tap-zoom delay on anything tappable; no long-press callout on controls. */
+a,
+button,
+input,
+label,
+select,
+textarea,
+[role='button'],
+[role='radio'] {
+  touch-action: manipulation;
+}
+button,
+[role='radio'],
+nav {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 :focus-visible {
   outline: 2px solid var(--c-lime);

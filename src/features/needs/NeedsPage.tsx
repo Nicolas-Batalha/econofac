@@ -9,6 +9,7 @@ import { useMembers, useNeedItems, useNeedLists, useSaveNeedItem } from '../../d
 import { Button, ChipGroup, EmptyState } from '../../ui/controls'
 import { Icon } from '../../ui/Icon'
 import { ease, reducedMotion } from '../../ui/motion'
+import { haptic } from '../../ui/viewport'
 import { useTxSheet } from '../transactions/TxSheetContext'
 import { BoughtSheet } from './BoughtSheet'
 import { ItemSheet } from './ItemSheet'
@@ -46,8 +47,10 @@ export function NeedsPage() {
     { dependencies: [filter, lists?.length], scope: root },
   )
 
-  const markBought = (item: NeedItem, bought: boolean) =>
+  const markBought = (item: NeedItem, bought: boolean) => {
+    if (bought) haptic()
     save.mutate({ ...item, boughtAt: bought ? new Date().toISOString() : null })
+  }
 
   const newItem = () => setEditing({ item: null, key: Date.now() })
 

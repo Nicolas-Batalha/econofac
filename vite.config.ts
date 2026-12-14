@@ -31,6 +31,20 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        // Vendor code changes rarely: separate chunks stay cached across app updates.
+        manualChunks(id: string) {
+          if (!id.includes('node_modules')) return undefined
+          if (id.includes('@supabase')) return 'supabase'
+          if (id.includes('gsap')) return 'gsap'
+          if (/[\\/](react|react-dom|scheduler|react-router|@tanstack)[\\/]/.test(id)) return 'react'
+          return undefined
+        },
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],

@@ -4,6 +4,7 @@ import type { Cents } from '../../domain/types'
 import { useDeleteWeddingItem, useSaveWeddingItem, useWeddingItems } from '../../data/queries'
 import { Button, Field, MoneyInput, ProgressBar } from '../../ui/controls'
 import { Icon } from '../../ui/Icon'
+import { haptic } from '../../ui/viewport'
 import s from './goals.module.css'
 import { weddingTotals } from './goalText'
 
@@ -42,7 +43,10 @@ export function WeddingList() {
               aria-checked={i.bought}
               aria-label={`${i.name} comprado`}
               className={s.check}
-              onClick={() => save.mutate({ ...i, bought: !i.bought })}
+              onClick={() => {
+                haptic()
+                save.mutate({ ...i, bought: !i.bought })
+              }}
             >
               {i.bought && <Icon name="check" size={18} strokeWidth={2.6} />}
             </button>

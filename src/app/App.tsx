@@ -1,47 +1,53 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { useState, type ReactNode } from 'react'
+import { lazy, Suspense, useState, type ReactNode } from 'react'
 import { BrowserRouter, MemoryRouter, Route, Routes } from 'react-router'
 import { createRepo } from '../data/createRepo'
 import type { Repository } from '../data/repository'
 import { RepoProvider } from '../data/RepoProvider'
 import { AuthPage } from '../features/auth/AuthPage'
 import { AuthProvider } from '../features/auth/AuthProvider'
-import { CouplePage } from '../features/couple/CouplePage'
-import { GoalDetailPage } from '../features/goals/GoalDetailPage'
-import { GoalsPage } from '../features/goals/GoalsPage'
-import { CategorySpendingPage } from '../features/spending/CategorySpendingPage'
-import { NeedsPage } from '../features/needs/NeedsPage'
-import { SpendingPage } from '../features/spending/SpendingPage'
-import { HistoryPage } from '../features/history/HistoryPage'
 import { HomePage } from '../features/home/HomePage'
-import { MonthPage } from '../features/month/MonthPage'
-import { SettingsPage } from '../features/settings/SettingsPage'
 import { AppShell, NoCoupleOnly, PublicOnly, RequireAuth } from './Guards'
+
+/* Screens load on first visit so the first paint only carries Início and the sign-in page. */
+const CouplePage = lazy(() => import('../features/couple/CouplePage').then((m) => ({ default: m.CouplePage })))
+const GoalDetailPage = lazy(() => import('../features/goals/GoalDetailPage').then((m) => ({ default: m.GoalDetailPage })))
+const GoalsPage = lazy(() => import('../features/goals/GoalsPage').then((m) => ({ default: m.GoalsPage })))
+const CategorySpendingPage = lazy(() =>
+  import('../features/spending/CategorySpendingPage').then((m) => ({ default: m.CategorySpendingPage })),
+)
+const NeedsPage = lazy(() => import('../features/needs/NeedsPage').then((m) => ({ default: m.NeedsPage })))
+const SpendingPage = lazy(() => import('../features/spending/SpendingPage').then((m) => ({ default: m.SpendingPage })))
+const HistoryPage = lazy(() => import('../features/history/HistoryPage').then((m) => ({ default: m.HistoryPage })))
+const MonthPage = lazy(() => import('../features/month/MonthPage').then((m) => ({ default: m.MonthPage })))
+const SettingsPage = lazy(() => import('../features/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })))
 
 export function AppRoutes() {
   return (
-    <Routes>
-      <Route element={<PublicOnly />}>
-        <Route path="/entrar" element={<AuthPage />} />
-      </Route>
-      <Route element={<RequireAuth />}>
-        <Route element={<NoCoupleOnly />}>
-          <Route path="/casal" element={<CouplePage />} />
+    <Suspense fallback={null}>
+      <Routes>
+        <Route element={<PublicOnly />}>
+          <Route path="/entrar" element={<AuthPage />} />
         </Route>
-        <Route element={<AppShell />}>
-          <Route index element={<HomePage />} />
-          <Route path="metas" element={<GoalsPage />} />
-          <Route path="metas/:id" element={<GoalDetailPage />} />
-          <Route path="mes" element={<MonthPage />} />
-          <Route path="gastos" element={<SpendingPage />} />
-          <Route path="gastos/:categoryId" element={<CategorySpendingPage />} />
-          <Route path="precisamos" element={<NeedsPage />} />
-          <Route path="historico" element={<HistoryPage />} />
-          <Route path="ajustes" element={<SettingsPage />} />
-          <Route path="*" element={<HomePage />} />
+        <Route element={<RequireAuth />}>
+          <Route element={<NoCoupleOnly />}>
+            <Route path="/casal" element={<CouplePage />} />
+          </Route>
+          <Route element={<AppShell />}>
+            <Route index element={<HomePage />} />
+            <Route path="metas" element={<GoalsPage />} />
+            <Route path="metas/:id" element={<GoalDetailPage />} />
+            <Route path="mes" element={<MonthPage />} />
+            <Route path="gastos" element={<SpendingPage />} />
+            <Route path="gastos/:categoryId" element={<CategorySpendingPage />} />
+            <Route path="precisamos" element={<NeedsPage />} />
+            <Route path="historico" element={<HistoryPage />} />
+            <Route path="ajustes" element={<SettingsPage />} />
+            <Route path="*" element={<HomePage />} />
+          </Route>
         </Route>
-      </Route>
-    </Routes>
+      </Routes>
+    </Suspense>
   )
 }
 
@@ -53,9 +59,7 @@ interface ProvidersProps {
 }
 
 export function AppProviders({ repo, children, initialPath }: ProvidersProps) {
-  const [qc] = useState(
-    () => new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, retry: 1, refetchOnWindowFocus: true } } }),
-  )
+  const [qc] = useState(() => new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, retry: 1, refetchOnWindowFocus: true } } }))
   const Router = initialPath ? MemoryRouter : BrowserRouter
   const routerProps = initialPath ? { initialEntries: [initialPath] } : {}
   return (

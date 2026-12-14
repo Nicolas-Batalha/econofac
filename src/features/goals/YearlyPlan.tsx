@@ -38,7 +38,9 @@ export function YearlyPlan({ goals, savedByGoal, today }: { goals: Goal[]; saved
             <div className={s.yearTotal}>
               <strong className="num">{formatBRL(y.total)}</strong>
               <span>
-                ≈ {formatBRL(Math.ceil(y.total / y.months))} por mês{y.months < 12 ? ` · ${y.months} ${y.months === 1 ? 'mês' : 'meses'}` : ''}
+                {y.months === 1
+                  ? 'em 1 mês'
+                  : `≈ ${formatBRL(Math.ceil(y.total / y.months))} por mês${y.months < 12 ? ` · ${y.months} meses` : ''}`}
               </span>
             </div>
           </div>
