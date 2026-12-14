@@ -99,8 +99,9 @@ export class MemoryRepo implements Repository {
     return this.s.members.filter((m) => m.coupleId === c)
   }
   async updateMe(patch: MemberUpdate) {
-    const m = this.me()
-    Object.assign(m, patch)
+    const old = this.me()
+    const m = { ...old, ...patch }
+    this.s.members[this.s.members.indexOf(old)] = m
     this.emit('members')
     return { ...m }
   }
@@ -167,7 +168,7 @@ export class MemoryRepo implements Repository {
       coupleId: this.couple(),
       createdAt: existing?.createdAt ?? new Date().toISOString(),
     }
-    if (existing) Object.assign(existing, row)
+    if (existing) this.s.transactions[this.s.transactions.indexOf(existing)] = row
     else this.s.transactions.push(row)
     this.emit('transactions')
     return { ...row }
@@ -209,6 +210,7 @@ export class MemoryRepo implements Repository {
     return () => void this.changeListeners.delete(onChange)
   }
 
+  /** Replaces rather than mutates, so cached lists holding the old object see a new reference. */
   private upsert<T extends { id: string; coupleId: string }>(
     table: Table,
     list: T[],
@@ -217,7 +219,7 @@ export class MemoryRepo implements Repository {
   ): T {
     const existing = input.id ? list.find((x) => x.id === input.id) : undefined
     const row = { ...input, id: existing?.id ?? uid(prefix), coupleId: this.couple() } as T
-    if (existing) Object.assign(existing, row)
+    if (existing) list[list.indexOf(existing)] = row
     else list.push(row)
     this.emit(table)
     return { ...row }

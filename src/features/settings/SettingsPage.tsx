@@ -7,6 +7,8 @@ import { useRepo } from '../../data/RepoProvider'
 import { Avatar } from '../../ui/Avatar'
 import { Button, Field } from '../../ui/controls'
 import { Icon } from '../../ui/Icon'
+import { colorOf } from '../palette'
+import { CategoryAppearance } from './CategoryAppearance'
 import s from './settings.module.css'
 
 const COLORS = ['#C6F432', '#FFB38A', '#8FD3FF', '#C9A7FF', '#F5E07A', '#FF8FB1']
@@ -17,6 +19,7 @@ export function SettingsPage() {
   const couple = useCouple().data
   const members = useMembers().data ?? []
   const categories = useCategories().data ?? []
+  const [styling, setStyling] = useState<string | null>(null)
   const updateMe = useUpdateMe()
   const [name, setName] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
@@ -99,11 +102,16 @@ export function SettingsPage() {
       <section className={s.block} aria-labelledby="categorias">
         <h2 id="categorias">Categorias de gasto</h2>
         <div className={s.card}>
-          {categories.map((c) => (
-            <CategoryRow key={c.id} category={c} />
+          {categories.map((c, i) => (
+            <CategoryRow key={c.id} category={c} index={i} onAppearance={() => setStyling(c.id)} />
           ))}
           <AddCategory nextOrder={categories.length} />
         </div>
+        <CategoryAppearance
+          category={categories.find((c) => c.id === styling) ?? null}
+          index={categories.findIndex((c) => c.id === styling)}
+          onClose={() => setStyling(null)}
+        />
       </section>
 
       <div className={s.block}>
@@ -116,13 +124,21 @@ export function SettingsPage() {
   )
 }
 
-function CategoryRow({ category }: { category: Category }) {
+function CategoryRow({ category, index, onAppearance }: { category: Category; index: number; onAppearance: () => void }) {
   const save = useSaveCategory()
   const del = useDeleteCategory()
   const [name, setName] = useState(category.name)
   return (
     <div className={s.cat}>
-      <Icon name={category.icon} size={22} />
+      <button
+        type="button"
+        className={s.catBadge}
+        style={{ background: colorOf(category, index) }}
+        aria-label={`Aparência de ${category.name}`}
+        onClick={onAppearance}
+      >
+        <Icon name={category.icon} size={20} />
+      </button>
       <input
         aria-label={`Nome da categoria ${category.name}`}
         value={name}

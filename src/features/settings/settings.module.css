@@ -80,3 +80,62 @@
   place-items: center;
   color: var(--c-text-soft);
 }
+.catBadge {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: 0;
+  border-radius: var(--r-pill);
+  display: grid;
+  place-items: center;
+  color: var(--c-lime-ink);
+}
+.appearance {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-5);
+  padding-bottom: var(--s-4);
+}
+.preview {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-pill);
+  display: grid;
+  place-items: center;
+  color: var(--c-lime-ink);
+}
+.iconGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--s-2);
+  width: 100%;
+}
+.pick {
+  aspect-ratio: 1;
+  min-height: 44px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: var(--c-surface-2);
+  color: var(--c-text);
+  display: grid;
+  place-items: center;
+}
+.pick[aria-checked='true'] {
+  border-color: var(--c-lime);
+  color: var(--c-lime);
+}
+.colorRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-3);
+}
+.swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  border: 3px solid transparent;
+}
+.swatch[aria-checked='true'] {
+  border-color: var(--c-text);
+}
