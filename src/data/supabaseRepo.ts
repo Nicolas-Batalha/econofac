@@ -1,11 +1,11 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { Member } from '../domain/types'
 import {
-  toCategory, toCouple, toGoal, toMember, toMonthPlan, toTransaction, toWeddingItem,
-  type CategoryRow, type CoupleRow, type GoalRow, type MemberRow, type MonthPlanRow, type TransactionRow, type WeddingItemRow,
+  toCategory, toCouple, toGoal, toMember, toMonthPlan, toNeedItem, toNeedList, toTransaction, toWeddingItem,
+  type CategoryRow, type NeedItemRow, type NeedListRow, type CoupleRow, type GoalRow, type MemberRow, type MonthPlanRow, type TransactionRow, type WeddingItemRow,
 } from './mappers'
 import {
-  RepoError, type CategoryInput, type GoalInput, type MemberUpdate, type MonthPlanInput,
+  RepoError, type CategoryInput, type GoalInput, type MemberUpdate, type MonthPlanInput, type NeedItemInput, type NeedListInput,
   type RepoErrorCode, type Repository, type Table, type TransactionInput, type WeddingItemInput,
 } from './repository'
 
@@ -26,7 +26,7 @@ function authFail(error: { message: string; code?: string } | null) {
   throw new RepoError('unknown', error.message)
 }
 
-const TABLES: Table[] = ['transactions', 'goals', 'categories', 'month_plans', 'wedding_items', 'members']
+const TABLES: Table[] = ['transactions', 'goals', 'categories', 'month_plans', 'wedding_items', 'members', 'need_lists', 'need_items']
 
 export class SupabaseRepo implements Repository {
   private db: SupabaseClient
@@ -196,6 +196,39 @@ export class SupabaseRepo implements Repository {
   }
   async deleteWeddingItem(id: string) {
     fail((await this.db.from('wedding_items').delete().eq('id', id)).error)
+  }
+
+  async listNeedLists() {
+    const { data, error } = await this.db.from('need_lists').select('*').order('sort_order').returns<NeedListRow[]>()
+    fail(error)
+    return data.map(toNeedList)
+  }
+  async saveNeedList(l: NeedListInput) {
+    const row = { id: l.id, couple_id: await this.coupleId(), name: l.name, icon: l.icon, category_id: l.categoryId, sort_order: l.sortOrder }
+    const { data, error } = await this.db.from('need_lists').upsert(stripUndefined(row)).select().single<NeedListRow>()
+    fail(error)
+    return toNeedList(data)
+  }
+  async deleteNeedList(id: string) {
+    // need_items.list_id cascades on delete.
+    fail((await this.db.from('need_lists').delete().eq('id', id)).error)
+  }
+  async listNeedItems() {
+    const { data, error } = await this.db.from('need_items').select('*').order('created_at').returns<NeedItemRow[]>()
+    fail(error)
+    return data.map(toNeedItem)
+  }
+  async saveNeedItem(i: NeedItemInput) {
+    const row = {
+      id: i.id, couple_id: await this.coupleId(), list_id: i.listId, name: i.name, price: i.price,
+      requested_by: i.requestedBy, bought_at: i.boughtAt,
+    }
+    const { data, error } = await this.db.from('need_items').upsert(stripUndefined(row)).select().single<NeedItemRow>()
+    fail(error)
+    return toNeedItem(data)
+  }
+  async deleteNeedItem(id: string) {
+    fail((await this.db.from('need_items').delete().eq('id', id)).error)
   }
 
   subscribe(onChange: (t: Table) => void) {

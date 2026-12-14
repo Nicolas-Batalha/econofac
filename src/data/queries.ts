@@ -3,7 +3,7 @@ import { useEffect, useMemo } from 'react'
 import { computeBalances } from '../domain/balances'
 import { useRepo } from './RepoProvider'
 import type {
-  CategoryInput, GoalInput, MemberUpdate, MonthPlanInput, Repository, Table, TransactionInput, WeddingItemInput,
+  CategoryInput, GoalInput, MemberUpdate, MonthPlanInput, NeedItemInput, NeedListInput, Repository, Table, TransactionInput, WeddingItemInput,
 } from './repository'
 
 export const keys = {
@@ -16,6 +16,8 @@ export const keys = {
   monthPlan: (month: string) => ['monthPlan', month] as const,
   monthPlans: ['monthPlan'] as const,
   wedding: ['wedding'] as const,
+  needLists: ['needLists'] as const,
+  needItems: ['needItems'] as const,
 }
 
 const tableKeys: Record<Table, QueryKey[]> = {
@@ -26,6 +28,8 @@ const tableKeys: Record<Table, QueryKey[]> = {
   wedding_items: [keys.wedding],
   members: [keys.members, keys.me],
   couples: [keys.couple],
+  need_lists: [keys.needLists],
+  need_items: [keys.needItems],
 }
 
 export const useMe = () => {
@@ -61,6 +65,15 @@ export const useWeddingItems = () => {
   return useQuery({ queryKey: keys.wedding, queryFn: () => repo.listWeddingItems() })
 }
 
+export const useNeedLists = () => {
+  const repo = useRepo()
+  return useQuery({ queryKey: keys.needLists, queryFn: () => repo.listNeedLists() })
+}
+export const useNeedItems = () => {
+  const repo = useRepo()
+  return useQuery({ queryKey: keys.needItems, queryFn: () => repo.listNeedItems() })
+}
+
 export function useBalances() {
   const { data } = useTransactions()
   return useMemo(() => (data ? computeBalances(data) : null), [data])
@@ -84,6 +97,10 @@ export const useDeleteCategory = () => useRepoMutation((r, id: string) => r.dele
 export const useSaveMonthPlan = () => useRepoMutation((r, p: MonthPlanInput) => r.saveMonthPlan(p), [keys.monthPlans])
 export const useSaveWeddingItem = () => useRepoMutation((r, w: WeddingItemInput) => r.saveWeddingItem(w), [keys.wedding])
 export const useDeleteWeddingItem = () => useRepoMutation((r, id: string) => r.deleteWeddingItem(id), [keys.wedding])
+export const useSaveNeedList = () => useRepoMutation((r, l: NeedListInput) => r.saveNeedList(l), [keys.needLists])
+export const useDeleteNeedList = () => useRepoMutation((r, id: string) => r.deleteNeedList(id), [keys.needLists, keys.needItems])
+export const useSaveNeedItem = () => useRepoMutation((r, i: NeedItemInput) => r.saveNeedItem(i), [keys.needItems])
+export const useDeleteNeedItem = () => useRepoMutation((r, id: string) => r.deleteNeedItem(id), [keys.needItems])
 export const useUpdateMe = () => useRepoMutation((r, p: MemberUpdate) => r.updateMe(p), [keys.me, keys.members])
 
 /** Keeps every open screen fresh when the partner changes something on their phone. */

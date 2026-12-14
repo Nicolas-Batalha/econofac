@@ -79,3 +79,21 @@ test('category keeps chosen colour and icon', async () => {
   const saved = (await repo.listCategories()).find((c) => c.id === first.id)
   expect(saved).toMatchObject({ color: '#8FD3FF', icon: 'pet' })
 })
+
+describe('MemoryRepo needs', () => {
+  test('a new couple starts with Casa and Maquiagem lists', async () => {
+    const { repo } = await coupleWithOne()
+    expect((await repo.listNeedLists()).map((l) => [l.name, l.icon])).toEqual([['Casa', 'house'], ['Maquiagem', 'makeup']])
+  })
+
+  test('deleting a list removes its items', async () => {
+    const { repo } = await coupleWithOne()
+    const me = (await repo.getMe())!
+    const [casa, maq] = await repo.listNeedLists()
+    await repo.saveNeedItem({ listId: casa.id, name: 'Toalha', price: 8000, requestedBy: me.id, boughtAt: null })
+    await repo.saveNeedItem({ listId: maq.id, name: 'Base', price: null, requestedBy: me.id, boughtAt: null })
+    await repo.deleteNeedList(casa.id)
+    expect((await repo.listNeedItems()).map((i) => i.name)).toEqual(['Base'])
+    expect((await repo.listNeedItems())[0].createdAt).toBeTruthy()
+  })
+})

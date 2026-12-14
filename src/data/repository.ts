@@ -1,12 +1,14 @@
-import type { Category, Couple, Goal, Member, MonthPlan, Transaction, WeddingItem } from '../domain/types'
+import type { Category, Couple, Goal, Member, MonthPlan, NeedItem, NeedList, Transaction, WeddingItem } from '../domain/types'
 
-export type Table = 'transactions' | 'goals' | 'categories' | 'month_plans' | 'wedding_items' | 'members' | 'couples'
+export type Table = 'transactions' | 'goals' | 'categories' | 'month_plans' | 'wedding_items' | 'members' | 'couples' | 'need_lists' | 'need_items'
 
 export type GoalInput = Omit<Goal, 'id' | 'coupleId'> & { id?: string }
 export type CategoryInput = Omit<Category, 'id' | 'coupleId' | 'color'> & { id?: string; color?: string | null }
 export type TransactionInput = Omit<Transaction, 'id' | 'coupleId' | 'createdAt'> & { id?: string }
 export type MonthPlanInput = Omit<MonthPlan, 'id' | 'coupleId'>
 export type WeddingItemInput = Omit<WeddingItem, 'id' | 'coupleId'> & { id?: string }
+export type NeedListInput = Omit<NeedList, 'id' | 'coupleId'> & { id?: string }
+export type NeedItemInput = Omit<NeedItem, 'id' | 'coupleId' | 'createdAt'> & { id?: string }
 export type MemberUpdate = Pick<Member, 'name' | 'color'>
 
 /** Error codes the UI translates; RPC failures surface with these messages. */
@@ -63,6 +65,15 @@ export interface Repository {
   listWeddingItems(): Promise<WeddingItem[]>
   saveWeddingItem(w: WeddingItemInput): Promise<WeddingItem>
   deleteWeddingItem(id: string): Promise<void>
+
+  listNeedLists(): Promise<NeedList[]>
+  saveNeedList(l: NeedListInput): Promise<NeedList>
+  /** Also deletes the list's items. */
+  deleteNeedList(id: string): Promise<void>
+
+  listNeedItems(): Promise<NeedItem[]>
+  saveNeedItem(i: NeedItemInput): Promise<NeedItem>
+  deleteNeedItem(id: string): Promise<void>
 
   /** Notifies when another device changes a table of this couple. */
   subscribe(onChange: (table: Table) => void): () => void

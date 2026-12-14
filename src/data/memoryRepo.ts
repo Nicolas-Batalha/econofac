@@ -1,12 +1,14 @@
 import { addMonths, monthKey, todayISO } from '../domain/dates'
 import { CATEGORY_COLORS } from '../domain/colors'
-import type { Category, Couple, Goal, Member, MonthPlan, Transaction, WeddingItem } from '../domain/types'
+import type { Category, Couple, Goal, Member, MonthPlan, NeedItem, NeedList, Transaction, WeddingItem } from '../domain/types'
 import {
   RepoError,
   type CategoryInput,
   type GoalInput,
   type MemberUpdate,
   type MonthPlanInput,
+  type NeedItemInput,
+  type NeedListInput,
   type Repository,
   type Table,
   type TransactionInput,
@@ -23,6 +25,8 @@ interface State {
   transactions: Transaction[]
   plans: MonthPlan[]
   wedding: WeddingItem[]
+  needLists: NeedList[]
+  needItems: NeedItem[]
 }
 
 let idSeq = 0
@@ -113,6 +117,7 @@ export class MemoryRepo implements Repository {
     this.s.members.push({ id: this.s.session, coupleId: c.id, name: memberName.trim(), color: '#C6F432' })
     this.s.goals.push(...defaultGoals(c.id))
     this.s.categories.push(...defaultCategories(c.id))
+    this.s.needLists.push(...defaultNeedLists(c.id))
     return c
   }
   async joinCouple(code: string, memberName: string) {
@@ -205,6 +210,32 @@ export class MemoryRepo implements Repository {
     this.emit('wedding_items')
   }
 
+  async listNeedLists() {
+    const c = this.couple()
+    return this.s.needLists.filter((l) => l.coupleId === c).sort(byOrder)
+  }
+  async saveNeedList(l: NeedListInput) {
+    return this.upsert('need_lists', this.s.needLists, l, 'nl')
+  }
+  async deleteNeedList(id: string) {
+    this.s.needLists = this.s.needLists.filter((l) => l.id !== id)
+    this.s.needItems = this.s.needItems.filter((i) => i.listId !== id)
+    this.emit('need_lists')
+    this.emit('need_items')
+  }
+  async listNeedItems() {
+    const c = this.couple()
+    return this.s.needItems.filter((i) => i.coupleId === c)
+  }
+  async saveNeedItem(i: NeedItemInput) {
+    const existing = i.id ? this.s.needItems.find((x) => x.id === i.id) : undefined
+    return this.upsert('need_items', this.s.needItems, { ...i, createdAt: existing?.createdAt ?? new Date().toISOString() }, 'ni')
+  }
+  async deleteNeedItem(id: string) {
+    this.s.needItems = this.s.needItems.filter((i) => i.id !== id)
+    this.emit('need_items')
+  }
+
   subscribe(onChange: (t: Table) => void) {
     this.changeListeners.add(onChange)
     return () => void this.changeListeners.delete(onChange)
@@ -227,7 +258,7 @@ export class MemoryRepo implements Repository {
 }
 
 function emptyState(): State {
-  return { users: [], session: null, couples: [], members: [], goals: [], categories: [], transactions: [], plans: [], wedding: [] }
+  return { users: [], session: null, couples: [], members: [], goals: [], categories: [], transactions: [], plans: [], wedding: [], needLists: [], needItems: [] }
 }
 
 function defaultGoals(coupleId: string): Goal[] {
@@ -235,6 +266,13 @@ function defaultGoals(coupleId: string): Goal[] {
     id: uid('g'), coupleId, name, icon, target: 0, deadline: null, sortOrder: i,
   })
   return [g('Casa', 'house', 0), g('Carro', 'car', 1), g('Habilitação', 'license', 2), g('Móveis', 'sofa', 3), g('Casamento', 'rings', 4)]
+}
+
+function defaultNeedLists(coupleId: string): NeedList[] {
+  return [
+    { id: uid('nl'), coupleId, name: 'Casa', icon: 'house', categoryId: null, sortOrder: 0 },
+    { id: uid('nl'), coupleId, name: 'Maquiagem', icon: 'makeup', categoryId: null, sortOrder: 1 },
+  ]
 }
 
 function defaultCategories(coupleId: string): Category[] {
@@ -316,6 +354,17 @@ function demoState(): State {
     w('Vestido', 450000, false, 2),
     w('Fotógrafo', 520000, false, 3),
     w('Decoração', 400000, false, 4),
+  ]
+  s.needLists = defaultNeedLists(coupleId)
+  const [casaList, maqList] = s.needLists
+  const need = (listId: string, name: string, price: number | null, requestedBy: string, boughtAt: string | null = null): NeedItem => ({
+    id: uid('ni'), coupleId, listId, name, price, requestedBy, boughtAt, createdAt: `${today}T09:00:00.000Z`,
+  })
+  s.needItems = [
+    need(casaList.id, 'Toalha de banho', 8000, 'm_ela'),
+    need(casaList.id, 'Panela de pressão', 13000, 'm_eu'),
+    need(maqList.id, 'Base', 9000, 'm_ela'),
+    need(maqList.id, 'Protetor solar', 6500, 'm_ela', `${today}T15:00:00.000Z`),
   ]
   return s
 }
