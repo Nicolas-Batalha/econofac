@@ -7,6 +7,7 @@ import { EmptyState } from '../../ui/controls'
 import { Icon } from '../../ui/Icon'
 import { GoalCard } from './GoalCard'
 import { GoalForm } from './GoalForm'
+import { YearlyPlan } from './YearlyPlan'
 import s from './goals.module.css'
 
 export function GoalsPage() {
@@ -31,6 +32,7 @@ export function GoalsPage() {
           <GoalCard key={g.id} goal={g} index={i} progress={goalProgress(g, balances?.byGoal[g.id] ?? 0, today)} />
         ))}
       </div>
+      {goals && goals.length > 0 && <YearlyPlan goals={goals} savedByGoal={balances?.byGoal ?? {}} today={today} />}
       {creating > 0 && (
         <GoalForm key={creating} open onClose={() => setCreating(0)} nextOrder={(goals?.length ?? 0) + 1} />
       )}

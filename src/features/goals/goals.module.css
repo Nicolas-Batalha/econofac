@@ -156,3 +156,87 @@
   align-items: end;
   margin-top: var(--s-4);
 }
+.yearly {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+}
+.yearlyTitle {
+  font-size: var(--t-20);
+}
+.yearCard {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+}
+.yearHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.yearHead h3 {
+  font-size: var(--t-28);
+}
+.yearTotal {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+}
+.yearTotal strong {
+  font-size: var(--t-20);
+}
+.yearTotal span {
+  font-size: var(--t-12);
+  color: var(--c-text-soft);
+}
+.stack {
+  display: flex;
+  gap: 3px;
+  height: 10px;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+.stack span {
+  flex-basis: 0;
+  min-width: 4px;
+}
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+  font-size: var(--t-14);
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.legendName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: var(--r-pill);
+}
+.undated {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+  font-size: var(--t-14);
+  color: var(--c-text-soft);
+}
+.undated svg {
+  flex: none;
+  margin-top: 2px;
+}
