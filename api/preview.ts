@@ -72,11 +72,40 @@ async function fetchPage(start: string, signal: AbortSignal): Promise<{ url: str
 const str = (v: unknown) => (typeof v === 'string' && v ? v : null)
 const cents = (v: unknown) => (typeof v === 'number' && v > 0 ? Math.round(v * 100) : null)
 
-/** Mercado Livre's public API, used when the page itself gives no photo. */
+let mlToken: { value: string; expires: number } | null = null
+
+/** App token from ML_CLIENT_ID / ML_CLIENT_SECRET (a free Mercado Livre developer app), cached per instance. */
+async function mercadoLivreToken(signal: AbortSignal): Promise<string | null> {
+  const id = process.env.ML_CLIENT_ID
+  const secret = process.env.ML_CLIENT_SECRET
+  if (!id || !secret) return null
+  if (mlToken && mlToken.expires > Date.now()) return mlToken.value
+  const res = await fetch('https://api.mercadolibre.com/oauth/token', {
+    method: 'POST',
+    signal,
+    headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' },
+    body: new URLSearchParams({ grant_type: 'client_credentials', client_id: id, client_secret: secret }),
+  })
+  if (!res.ok) {
+    console.info('preview ml-token', res.status)
+    return null
+  }
+  const data = (await res.json()) as { access_token?: unknown; expires_in?: unknown }
+  if (typeof data.access_token !== 'string') return null
+  const ttl = typeof data.expires_in === 'number' ? data.expires_in : 3600
+  mlToken = { value: data.access_token, expires: Date.now() + (ttl - 300) * 1000 }
+  return mlToken.value
+}
+
+/** Mercado Livre's API, used when the page itself gives no photo (ML blocks server-side page loads). */
 async function mercadoLivreFallback(url: string, signal: AbortSignal): Promise<Partial<LinkPreview>> {
   const ml = mercadoLivreId(url)
   if (!ml) return {}
-  const res = await fetch(`https://api.mercadolibre.com/${ml.kind === 'item' ? 'items' : 'products'}/${ml.id}`, { signal })
+  const token = await mercadoLivreToken(signal)
+  const res = await fetch(`https://api.mercadolibre.com/${ml.kind === 'item' ? 'items' : 'products'}/${ml.id}`, {
+    signal,
+    headers: token ? { authorization: `Bearer ${token}` } : {},
+  })
   if (!res.ok) {
     console.info('preview ml-api', ml.kind, res.status)
     return {}

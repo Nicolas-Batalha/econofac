@@ -94,3 +94,22 @@ test('uses the pasted URL for the fallback when the store redirects to a verific
   const res = await call('https://www.mercadolivre.com.br/apple-iphone-15/p/MLB1027172671')
   expect(await res.json()).toEqual({ title: 'iPhone 15', image: 'https://http2.mlstatic.com/i.jpg', price: 499900 })
 })
+
+test('with ML app credentials, gets an app token and sends it to the API', async () => {
+  vi.stubEnv('ML_CLIENT_ID', 'app')
+  vi.stubEnv('ML_CLIENT_SECRET', 'shh')
+  const seen: string[] = []
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+    const u = String(input)
+    if (u === 'https://api.mercadolibre.com/oauth/token') return Response.json({ access_token: 'TOK', expires_in: 21600 })
+    if (u.startsWith('https://api.mercadolibre.com/items/')) {
+      seen.push(new Headers(init?.headers).get('authorization') ?? '')
+      return Response.json({ title: 'Mesa', pictures: [{ secure_url: 'https://http2.mlstatic.com/m.jpg' }] })
+    }
+    return html('<title>Mercado Libre</title>')
+  })
+  const res = await call('https://produto.mercadolivre.com.br/MLB-555555555-mesa-_JM')
+  expect((await res.json()).image).toBe('https://http2.mlstatic.com/m.jpg')
+  expect(seen).toEqual(['Bearer TOK'])
+  vi.unstubAllEnvs()
+})
