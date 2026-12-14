@@ -104,6 +104,10 @@ export interface NeedItem {
   price: Cents | null
   /** Member who asked for it. */
   requestedBy: string
+  /** Store page, when the couple pasted one. */
+  url: string | null
+  /** Product photo read from the store page's preview tags. */
+  imageUrl: string | null
   boughtAt: string | null
   createdAt: string
 }

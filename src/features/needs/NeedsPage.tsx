@@ -6,7 +6,6 @@ import { formatBRL } from '../../domain/money'
 import { needsSummary, visibleItems } from '../../domain/needs'
 import type { NeedItem } from '../../domain/types'
 import { useMembers, useNeedItems, useNeedLists, useSaveNeedItem } from '../../data/queries'
-import { Avatar } from '../../ui/Avatar'
 import { Button, ChipGroup, EmptyState } from '../../ui/controls'
 import { Icon } from '../../ui/Icon'
 import { ease, reducedMotion } from '../../ui/motion'
@@ -110,11 +109,23 @@ export function NeedsPage() {
                     >
                       {bought && <Icon name="check" size={16} strokeWidth={2.6} />}
                     </button>
+                    {i.imageUrl && (
+                      <img className={s.thumb} src={i.imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e) => (e.currentTarget.style.display = 'none')} />
+                    )}
                     <button type="button" className={s.itemName} onClick={() => setEditing({ item: i, key: Date.now() })}>
-                      {i.name}
+                      <span className={s.itemTitle}>{i.name}</span>
+                      {(i.price != null || who) && (
+                        <span className={s.itemMeta}>
+                          {i.price != null && <span className="num">{formatBRL(i.price)}</span>}
+                          {who && <span>{who.name}</span>}
+                        </span>
+                      )}
                     </button>
-                    {i.price != null && <span className={`${s.price} num`}>{formatBRL(i.price)}</span>}
-                    {who && <Avatar member={who} size={22} />}
+                    {i.url && (
+                      <a className={s.open} href={i.url} target="_blank" rel="noopener noreferrer" aria-label={`Abrir link de ${i.name}`}>
+                        <Icon name="external" size={18} />
+                      </a>
+                    )}
                   </li>
                 )
               })}

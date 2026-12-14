@@ -229,7 +229,7 @@ export class MemoryRepo implements Repository {
   }
   async saveNeedItem(i: NeedItemInput) {
     const existing = i.id ? this.s.needItems.find((x) => x.id === i.id) : undefined
-    return this.upsert('need_items', this.s.needItems, { ...i, createdAt: existing?.createdAt ?? new Date().toISOString() }, 'ni')
+    return this.upsert('need_items', this.s.needItems, { ...i, url: i.url ?? null, imageUrl: i.imageUrl ?? null, createdAt: existing?.createdAt ?? new Date().toISOString() }, 'ni')
   }
   async deleteNeedItem(id: string) {
     this.s.needItems = this.s.needItems.filter((i) => i.id !== id)
@@ -358,7 +358,7 @@ function demoState(): State {
   s.needLists = defaultNeedLists(coupleId)
   const [casaList, maqList] = s.needLists
   const need = (listId: string, name: string, price: number | null, requestedBy: string, boughtAt: string | null = null): NeedItem => ({
-    id: uid('ni'), coupleId, listId, name, price, requestedBy, boughtAt, createdAt: `${today}T09:00:00.000Z`,
+    id: uid('ni'), coupleId, listId, name, price, requestedBy, url: null, imageUrl: null, boughtAt, createdAt: `${today}T09:00:00.000Z`,
   })
   s.needItems = [
     need(casaList.id, 'Toalha de banho', 8000, 'm_ela'),

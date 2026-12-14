@@ -89,3 +89,42 @@ test('adding a list and linking it to a category', async () => {
   const contas = (await repo.listCategories()).find((c) => c.name === 'Contas da casa')!
   await waitFor(async () => expect((await casa())?.categoryId).toBe(contas.id))
 })
+
+test('pasting a product link previews its photo, suggests the price and saves both', async () => {
+  const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+    new Response(JSON.stringify({ title: 'Rímel X', image: 'https://cdn.loja.com/rimel.jpg', price: 4990 }), {
+      headers: { 'content-type': 'application/json' },
+    }),
+  )
+  const repo = open()
+  await userEvent.click(await screen.findByRole('button', { name: '+ Item' }))
+  const dialog = await screen.findByRole('dialog', { name: 'Novo item' })
+  await userEvent.type(within(dialog).getByLabelText('Nome'), 'Rímel')
+  await userEvent.type(within(dialog).getByLabelText(/Link do produto/), 'https://loja.com/rimel')
+  await userEvent.tab()
+  expect(await within(dialog).findByRole('img', { name: 'Foto de Rímel' })).toHaveAttribute('src', 'https://cdn.loja.com/rimel.jpg')
+  expect(fetchSpy).toHaveBeenCalledWith(expect.stringContaining('/api/preview?url=https%3A%2F%2Floja.com%2Frimel'), expect.anything())
+  expect(within(dialog).getByLabelText(/Preço/)).toHaveValue('49,90')
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Salvar' }))
+  await waitFor(async () =>
+    expect((await repo.listNeedItems()).find((i) => i.name === 'Rímel')).toMatchObject({
+      url: 'https://loja.com/rimel', imageUrl: 'https://cdn.loja.com/rimel.jpg', price: 4990,
+    }),
+  )
+  expect(await screen.findByRole('link', { name: 'Abrir link de Rímel' })).toHaveAttribute('href', 'https://loja.com/rimel')
+  fetchSpy.mockRestore()
+})
+
+test('a failed preview still lets the item be saved with its link', async () => {
+  const fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'))
+  const repo = open()
+  await userEvent.click(await screen.findByRole('button', { name: '+ Item' }))
+  const dialog = await screen.findByRole('dialog', { name: 'Novo item' })
+  await userEvent.type(within(dialog).getByLabelText('Nome'), 'Sofá')
+  await userEvent.type(within(dialog).getByLabelText(/Link do produto/), 'https://loja.com/sofa')
+  await userEvent.tab()
+  expect(await within(dialog).findByText('Não achamos foto neste link.')).toBeInTheDocument()
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Salvar' }))
+  await waitFor(async () => expect((await repo.listNeedItems()).find((i) => i.name === 'Sofá')).toMatchObject({ url: 'https://loja.com/sofa', imageUrl: null }))
+  fetchSpy.mockRestore()
+})

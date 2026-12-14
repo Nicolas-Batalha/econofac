@@ -8,7 +8,11 @@ export type TransactionInput = Omit<Transaction, 'id' | 'coupleId' | 'createdAt'
 export type MonthPlanInput = Omit<MonthPlan, 'id' | 'coupleId'>
 export type WeddingItemInput = Omit<WeddingItem, 'id' | 'coupleId'> & { id?: string }
 export type NeedListInput = Omit<NeedList, 'id' | 'coupleId'> & { id?: string }
-export type NeedItemInput = Omit<NeedItem, 'id' | 'coupleId' | 'createdAt'> & { id?: string }
+export type NeedItemInput = Omit<NeedItem, 'id' | 'coupleId' | 'createdAt' | 'url' | 'imageUrl'> & {
+  id?: string
+  url?: string | null
+  imageUrl?: string | null
+}
 export type MemberUpdate = Pick<Member, 'name' | 'color'>
 
 /** Error codes the UI translates; RPC failures surface with these messages. */

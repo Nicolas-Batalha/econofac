@@ -221,7 +221,7 @@ export class SupabaseRepo implements Repository {
   async saveNeedItem(i: NeedItemInput) {
     const row = {
       id: i.id, couple_id: await this.coupleId(), list_id: i.listId, name: i.name, price: i.price,
-      requested_by: i.requestedBy, bought_at: i.boughtAt,
+      requested_by: i.requestedBy, url: i.url, image_url: i.imageUrl, bought_at: i.boughtAt,
     }
     const { data, error } = await this.db.from('need_items').upsert(stripUndefined(row)).select().single<NeedItemRow>()
     fail(error)

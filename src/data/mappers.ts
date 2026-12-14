@@ -35,12 +35,12 @@ export const toWeddingItem = (r: WeddingItemRow): WeddingItem => ({
 
 export interface NeedListRow { id: string; couple_id: string; name: string; icon: NeedList['icon']; category_id: string | null; sort_order: number }
 export interface NeedItemRow {
-  id: string; couple_id: string; list_id: string; name: string; price: number | null; requested_by: string; bought_at: string | null; created_at: string
+  id: string; couple_id: string; list_id: string; name: string; price: number | null; requested_by: string; url: string | null; image_url: string | null; bought_at: string | null; created_at: string
 }
 export const toNeedList = (r: NeedListRow): NeedList => ({
   id: r.id, coupleId: r.couple_id, name: r.name, icon: r.icon, categoryId: r.category_id, sortOrder: r.sort_order,
 })
 export const toNeedItem = (r: NeedItemRow): NeedItem => ({
   id: r.id, coupleId: r.couple_id, listId: r.list_id, name: r.name, price: r.price == null ? null : Number(r.price),
-  requestedBy: r.requested_by, boughtAt: r.bought_at, createdAt: r.created_at,
+  requestedBy: r.requested_by, url: r.url ?? null, imageUrl: r.image_url ?? null, boughtAt: r.bought_at, createdAt: r.created_at,
 })

@@ -3,7 +3,7 @@ import { needsSummary, visibleItems } from './needs'
 import type { NeedItem } from './types'
 
 const item = (p: Partial<NeedItem>): NeedItem => ({
-  id: p.id ?? 'i', coupleId: 'c', listId: 'l', name: 'x', price: null, requestedBy: 'a', boughtAt: null, createdAt: '2026-12-01T10:00:00Z', ...p,
+  id: p.id ?? 'i', coupleId: 'c', listId: 'l', name: 'x', price: null, requestedBy: 'a', url: null, imageUrl: null, boughtAt: null, createdAt: '2026-12-01T10:00:00Z', ...p,
 })
 const now = new Date('2026-12-31T12:00:00Z')
 
